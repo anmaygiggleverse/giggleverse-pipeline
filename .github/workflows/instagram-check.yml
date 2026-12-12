@@ -1,0 +1,25 @@
+name: Instagram connection check (read-only, posts nothing)
+on: workflow_dispatch
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read account and token info
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          set -e
+          [ -n "$IG_USER_ID" ] && echo "IG_USER_ID present" || { echo "IG_USER_ID MISSING"; exit 1; }
+          [ -n "$IG_ACCESS_TOKEN" ] && echo "IG_ACCESS_TOKEN present" || { echo "IG_ACCESS_TOKEN MISSING"; exit 1; }
+          G=https://graph.facebook.com/v25.0
+          echo "--- Account"
+          curl -sS -G "$G/$IG_USER_ID" --data-urlencode "fields=username,account_type,media_count" --data-urlencode "access_token=$IG_ACCESS_TOKEN" | tee acct.json
+          echo
+          grep -q '"username"' acct.json || { echo "Account read FAILED"; exit 1; }
+          echo "--- Token (type, expiry, scopes)"
+          curl -sS -G "$G/debug_token" --data-urlencode "input_token=$IG_ACCESS_TOKEN" --data-urlencode "access_token=$IG_ACCESS_TOKEN" \
+            | python3 -c 'import json,sys,datetime as d; x=json.load(sys.stdin).get("data",{}); e=x.get("expires_at",0); print("type:",x.get("type")); print("valid:",x.get("is_valid")); print("expires:","never" if not e else d.datetime.utcfromtimestamp(e).isoformat()+"Z"); print("scopes:",",".join(x.get("scopes",[])))'
+          echo "--- Publishing quota (read only)"
+          curl -sS -G "$G/$IG_USER_ID/content_publishing_limit" --data-urlencode "access_token=$IG_ACCESS_TOKEN"; echo
