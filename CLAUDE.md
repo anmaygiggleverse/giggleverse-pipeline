@@ -8,8 +8,7 @@ This repository makes one animated kids' story a day (ages 4 to 12, English) and
 3. Merging the pull request approves it. `Post daily episode` runs at 23:00 UTC, builds the oldest episode with no `posted.json`, posts it, and commits `posted.json`.
 
 ## Approval rule
-- Episodes 1 to 7: open the pull request and stop. The owner reviews and merges it.
-- Episode 8 onward: after the preview check passes, merge the pull request yourself (squash).
+- Episode 1 was approved by the owner. From episode 2 onward (owner's choice, 2026-12-12): after the strict editor review and the `Preview episode` check passes, merge the pull request yourself (squash). If the check fails or the story fails any rule you cannot fix, leave the pull request open and do not merge.
 
 ## Writing a new episode
 Create `episodes/NNNN-short-slug/` (next number, 4 digits) with three files. Copy the shape of `episodes/0001-mo-banana-tower/`.
