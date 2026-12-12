@@ -2,6 +2,7 @@ name: Post daily episode
 on:
   schedule:
     - cron: "0 23 * * *"   # 6 PM EST (23:00 UTC). Change to 22:00 UTC during daylight saving time.
+  # Posting only happens when the repository variable POSTING_ENABLED is 'true'.
   workflow_dispatch:
     inputs:
       dry_run:
@@ -36,7 +37,7 @@ jobs:
         if: steps.ep.outputs.dir != ''
         with: { name: posted-video, path: "${{ steps.ep.outputs.dir }}/build/episode.mp4", retention-days: 30 }
       - name: Post to YouTube and Instagram
-        if: steps.ep.outputs.dir != '' && !(github.event_name == 'workflow_dispatch' && inputs.dry_run)
+        if: steps.ep.outputs.dir != '' && vars.POSTING_ENABLED == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.dry_run)
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
