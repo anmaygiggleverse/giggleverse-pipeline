@@ -1,0 +1,27 @@
+name: YouTube upload test (private)
+on: workflow_dispatch
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q google-api-python-client google-auth && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: Check secrets are present
+        env: { A: "${{ secrets.YT_CLIENT_ID }}", B: "${{ secrets.YT_CLIENT_SECRET }}", C: "${{ secrets.YT_REFRESH_TOKEN }}" }
+        run: |
+          for v in A B C; do [ -n "${!v}" ] && echo "$v present" || { echo "$v MISSING"; exit 1; }; done
+      - name: Make a 4-second test clip
+        run: |
+          mkdir -p /tmp/ytest/build
+          ffmpeg -loglevel error -f lavfi -i color=c=0xFFD93B:s=1080x1920:d=4 -f lavfi -i anullsrc=r=24000:cl=mono -t 4 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest /tmp/ytest/build/episode.mp4
+          echo '{"youtube_title":"Upload test (private, safe to delete)","description":"Pipeline upload test.","tags":["test"]}' > /tmp/ytest/meta.json
+      - name: Upload privately
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_PRIVACY: private
+        run: python pipeline/post_youtube.py /tmp/ytest
