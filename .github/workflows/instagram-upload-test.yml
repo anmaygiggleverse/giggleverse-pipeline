@@ -1,30 +1,13 @@
 name: Instagram upload test (uploads, never publishes)
 on: workflow_dispatch
-permissions: { contents: read, actions: read }
+permissions: { contents: read }
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with: { name: posted-video, run-id: 48961415146, github-token: "${{ github.token }}", path: art }
-      - run: sudo apt-get install -y -qq ffmpeg >/dev/null
-      - name: Try variants without publishing
-        env:
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
-          TOK: ${{ secrets.IG_ACCESS_TOKEN }}
+      - name: Check earlier test containers
+        env: { TOK: "${{ secrets.IG_ACCESS_TOKEN }}" }
         run: |
-          ls -l art; ffprobe -v error -show_entries format=duration,size,bit_rate -show_entries stream=codec_name,width,height,sample_rate,channels,bit_rate,r_frame_rate -of compact art/episode.mp4
-          ffmpeg -loglevel error -i art/episode.mp4 -c:v libx264 -profile:v high -level 4.1 -preset fast -crf 23 -maxrate 6M -bufsize 12M -g 60 -pix_fmt yuv420p -c:a aac -b:a 128k -ar 48000 -ac 2 -movflags +faststart re.mp4
-          ffmpeg -loglevel error -i art/episode.mp4 -t 20 -c copy -movflags +faststart cut20.mp4
-          CAP=$(python3 -c 'import json;print(json.load(open("episodes/0001-mo-banana-tower/meta.json"))["instagram_caption"])')
-          G=https://graph.facebook.com/v25.0
-          try() { f=$1; cap=$2; echo "=== $f caption=$([ -n "$cap" ] && echo yes || echo no) size=$(stat -c%s $f)"
-            C=$(curl -sS -X POST "$G/$IG_USER_ID/media" --data-urlencode media_type=REELS --data-urlencode upload_type=resumable ${cap:+--data-urlencode "caption=$cap"} --data-urlencode "access_token=$TOK")
-            CID=$(echo "$C" | python3 -c 'import json,sys;print(json.load(sys.stdin).get("id","NONE"))'); [ "$CID" = NONE ] && { echo "container: $C"; return; }
-            URL=$(echo "$C" | python3 -c 'import json,sys;print(json.load(sys.stdin)["uri"])')
-            curl -sS -X POST "$URL" -H "Authorization: OAuth $TOK" -H "offset: 0" -H "file_size: $(stat -c%s $f)" --data-binary @$f; echo
-            sleep 25; curl -sS -G "$G/$CID" --data-urlencode "fields=status_code,status" --data-urlencode "access_token=$TOK"; echo; }
-          for d in 60 89 95; do ffmpeg -loglevel error -i art/episode.mp4 -t $d -c copy -movflags +faststart c$d.mp4; try c$d.mp4 ""; done
-          ffmpeg -loglevel error -f lavfi -i color=c=0xFFD93B:s=1080x1920:d=101:r=30 -f lavfi -i sine=f=440:r=48000 -t 101 -c:v libx264 -pix_fmt yuv420p -c:a aac -ar 48000 -ac 2 -movflags +faststart long.mp4
-          try long.mp4 ""
+          for c in 18010396817805963 18010397012805963 18010397453805963 18010397975805963 18010398560805963 18010398872805963; do
+            curl -sS -G "https://graph.facebook.com/v25.0/$c" --data-urlencode "fields=status_code,status" --data-urlencode "access_token=$TOK"; echo
+          done
