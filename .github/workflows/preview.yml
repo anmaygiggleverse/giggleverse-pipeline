@@ -1,0 +1,36 @@
+name: Preview episode
+on:
+  pull_request:
+    paths: ["episodes/**"]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/cache@v4
+        with: { path: models, key: kokoro-v1.0 }
+      - run: .github/actions-setup.sh
+      - name: Find the new episode
+        id: ep
+        run: |
+          EP=$(git diff --name-only origin/${{ github.base_ref }}...HEAD -- episodes | cut -d/ -f1-2 | sort -u | tail -1)
+          echo "dir=$EP" >> "$GITHUB_OUTPUT"
+      - run: pipeline/build.sh "${{ steps.ep.outputs.dir }}"
+      - uses: actions/upload-artifact@v4
+        id: up
+        with:
+          name: preview-video
+          path: ${{ steps.ep.outputs.dir }}/build/episode.mp4
+          retention-days: 14
+      - name: Comment with the preview link
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh api repos/${{ github.repository }}/issues/${{ github.event.number }}/comments \
+            -f body="Preview video is ready: [download episode.mp4](${{ steps.up.outputs.artifact-url }}). Merge this pull request before 6 PM Eastern to post it today."

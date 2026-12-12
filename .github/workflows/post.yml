@@ -1,0 +1,54 @@
+name: Post daily episode
+on:
+  schedule:
+    - cron: "0 23 * * *"   # 6 PM EST (23:00 UTC). Change to 22:00 UTC during daylight saving time.
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Build only, do not post"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency: { group: post, cancel-in-progress: false }
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Pick the next approved episode
+        id: ep
+        run: echo "dir=$(python pipeline/next_episode.py)" >> "$GITHUB_OUTPUT"
+      - name: Nothing to post
+        if: steps.ep.outputs.dir == ''
+        run: echo "No approved episode waiting. Nothing posted today."
+      - uses: actions/cache@v4
+        if: steps.ep.outputs.dir != ''
+        with: { path: models, key: kokoro-v1.0 }
+      - if: steps.ep.outputs.dir != ''
+        run: .github/actions-setup.sh
+      - if: steps.ep.outputs.dir != ''
+        run: pipeline/build.sh "${{ steps.ep.outputs.dir }}"
+      - uses: actions/upload-artifact@v4
+        if: steps.ep.outputs.dir != ''
+        with: { name: posted-video, path: "${{ steps.ep.outputs.dir }}/build/episode.mp4", retention-days: 30 }
+      - name: Post to YouTube and Instagram
+        if: steps.ep.outputs.dir != '' && !(github.event_name == 'workflow_dispatch' && inputs.dry_run)
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          EP="${{ steps.ep.outputs.dir }}"
+          set -o pipefail
+          YT=$(python pipeline/post_youtube.py "$EP" | tail -1)
+          IG=$(python pipeline/post_instagram.py "$EP" | tail -1) || true
+          [ -n "$IG" ] || IG='{"instagram_error": true}'
+          python -c "import json,sys,datetime;d={**json.loads(sys.argv[1]),**json.loads(sys.argv[2]),'posted_at':datetime.datetime.utcnow().isoformat()+'Z'};json.dump(d,open(sys.argv[3],'w'),indent=1)" "$YT" "$IG" "$EP/posted.json"
+          git config user.name "giggleverse-bot"; git config user.email "actions@users.noreply.github.com"
+          git add "$EP/posted.json"; git commit -m "Posted $(basename $EP)"; git push

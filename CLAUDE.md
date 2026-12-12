@@ -1,0 +1,29 @@
+# AnMay Giggleverse: daily episode instructions
+
+This repository makes one animated kids' story a day (ages 4 to 12, English) and posts it to Instagram (@anmaygiggleverse) and YouTube (@anmaygiggleverse) at 6 PM Eastern.
+
+## How a day works
+1. A Claude scheduled task writes the next episode folder on a new branch and opens a pull request.
+2. `Preview episode` renders the video on the pull request and comments a download link.
+3. Merging the pull request approves it. `Post daily episode` runs at 23:00 UTC, builds the oldest episode with no `posted.json`, posts it, and commits `posted.json`.
+
+## Approval rule
+- Episodes 1 to 7: open the pull request and stop. The owner reviews and merges it.
+- Episode 8 onward: after the preview check passes, merge the pull request yourself (squash).
+
+## Writing a new episode
+Create `episodes/NNNN-short-slug/` (next number, 4 digits) with three files. Copy the shape of `episodes/0001-mo-banana-tower/`.
+
+- `script.json`: a list of scenes; each scene is a list of `[speaker, line]`. Speakers: `N` (narrator), `MO`, `TILLY`, `BONGO`, `MUM`. 8 to 10 scenes, 250 to 380 words, under 2 minutes 30 seconds narrated. Scene 0 is the title card (narrator says the title). The last scene is the moral card (narrator reads "Moral of the story: ..." then "See you tomorrow for another giggle!"). Split long narration into one sentence per line so subtitles stay short.
+- `meta.json`: `number`, `title`, `moral`, `theme`, `youtube_title` (ends with `#Shorts`, under 100 characters), `description`, `tags`, `instagram_caption`. Captions say the story, voices and animation were made with AI help.
+- `scenes.py`: `from rig import *` and a `SCENES` list with one function per scene, `def sN(c)` returning SVG for time `c.t`. Use the rig in `pipeline/rig.py`: `background`, `tree`, `monkey`, `tortoise`, `elephant`, `fly`, `banana`, `heap_pos`, `tower_pos`, `burst`, `blanket`, plus `c.op(SPEAKER)` for talking mouths, `c.blink(seed)`, `c.st(i)`/`c.en(i)` for line times, `c.u(a, b)` for eased progress, `lerp`, `ease`, `bob`. Characters must move in every scene (walk in, gesture, react) and the speaking character's mouth must use `c.op`. New props are fine: add small helper functions in the episode's scenes.py.
+
+## Story rules (all must pass)
+- Funny through silly situations, wordplay and slapstick that is safe to copy. No violence, scary peril, insults as jokes, unsafe stunts, brand names, real people, or romance.
+- One clear moral, shown by what happens, then stated on the moral card.
+- Recurring cast: Mo the monkey (big-hearted, impulsive), Tilly the tortoise (calm, kind, a bit clever), Bongo the baby elephant (cheerful, clumsy, generous), Mo's Mum (warm, says "Mo!"). Other animals may appear if drawn with simple shapes.
+- Do not repeat a theme or moral used in the last 60 days: check `themes.md` and add a line for the new episode.
+- Before opening the pull request, review the story once more as a strict children's editor against these rules, and rewrite if anything fails.
+
+## Check before opening the pull request
+Run `python pipeline/voices.py EP && python pipeline/render.py EP 0 3 6` (models in `models/`, see `.github/actions-setup.sh`) to catch errors, then look at a few frames. Do not commit the `build/` folder.
