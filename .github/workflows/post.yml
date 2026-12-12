@@ -44,11 +44,23 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          PAGES_TOKEN: ${{ secrets.PAGES_TOKEN }}
         run: |
           EP="${{ steps.ep.outputs.dir }}"
           set -o pipefail
           YT=$(python pipeline/post_youtube.py "$EP" | tail -1)
+          # Instagram fetches the video from a public link: put it on the GitHub Pages site for a few minutes.
+          NAME="$(basename "$EP").mp4"; PAGES=""
+          if [ -n "$PAGES_TOKEN" ]; then
+            git clone -q --depth 1 "https://x-access-token:${PAGES_TOKEN}@github.com/anmaygiggleverse/anmaygiggleverse.github.io.git" /tmp/pages
+            mkdir -p /tmp/pages/v && cp "$EP/build/episode.mp4" "/tmp/pages/v/$NAME"
+            (cd /tmp/pages && git config user.name "giggleverse-bot" && git config user.email "actions@users.noreply.github.com" && git add v && git commit -qm "Video for $NAME" && git push -q) && PAGES=1
+            U="https://anmaygiggleverse.github.io/v/$NAME"
+            for i in $(seq 1 40); do curl -sfI "$U" >/dev/null && break; sleep 15; done
+            export IG_VIDEO_URL="$U"
+          fi
           IG=$(python pipeline/post_instagram.py "$EP" | tail -1) || true
+          if [ -n "$PAGES" ]; then (cd /tmp/pages && git rm -q "v/$NAME" && git commit -qm "Remove posted video $NAME" && git push -q) || true; fi
           [ -n "$IG" ] || IG='{"instagram_error": true}'
           python -c "import json,sys,datetime;d={**json.loads(sys.argv[1]),**json.loads(sys.argv[2]),'posted_at':datetime.datetime.utcnow().isoformat()+'Z'};json.dump(d,open(sys.argv[3],'w'),indent=1)" "$YT" "$IG" "$EP/posted.json"
           git config user.name "giggleverse-bot"; git config user.email "actions@users.noreply.github.com"
