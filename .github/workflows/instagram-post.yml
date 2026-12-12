@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       episode: { description: "Episode folder, e.g. episodes/0001-mo-banana-tower", required: true }
+      video_url: { description: "Public link to the video (skips the build)", required: false, default: "" }
       publish: { description: "Publish (unticked = upload only, nothing goes public)", type: boolean, default: false }
 permissions: { contents: write }
 concurrency: { group: post, cancel-in-progress: false }
@@ -15,15 +16,20 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - uses: actions/cache@v4
+        if: inputs.video_url == ''
         with: { path: models, key: kokoro-v1.0 }
-      - run: .github/actions-setup.sh
-      - run: pipeline/build.sh "${{ inputs.episode }}"
+      - if: inputs.video_url == ''
+        run: .github/actions-setup.sh
+      - if: inputs.video_url == ''
+        run: pipeline/build.sh "${{ inputs.episode }}"
+      - run: pip install -q requests
       - name: Instagram
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_NO_PUBLISH: ${{ inputs.publish && '0' || '1' }}
           EP: ${{ inputs.episode }}
+          IG_VIDEO_URL: ${{ inputs.video_url }}
         run: |
           set -o pipefail
           IG=$(python pipeline/post_instagram.py "$EP" | tail -1); echo "$IG"
