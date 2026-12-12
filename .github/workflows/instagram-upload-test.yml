@@ -25,7 +25,12 @@ jobs:
             URL=$(echo "$C" | python3 -c 'import json,sys;print(json.load(sys.stdin)["uri"])')
             curl -sS -X POST "$URL" -H "Authorization: OAuth $TOK" -H "offset: 0" -H "file_size: $(stat -c%s $f)" --data-binary @$f; echo
             sleep 25; curl -sS -G "$G/$CID" --data-urlencode "fields=status_code,status" --data-urlencode "access_token=$TOK"; echo; }
-          try art/episode.mp4 ""
-          try cut20.mp4 ""
-          try re.mp4 ""
-          try re.mp4 "$CAP"
+          ffmpeg -loglevel error -i art/episode.mp4 -c:v libx264 -preset slow -crf 30 -maxrate 500k -bufsize 1M -pix_fmt yuv420p -c:a aac -b:a 96k -ar 48000 -ac 2 -movflags +faststart small.mp4
+          try small.mp4 ""
+          echo "=== chunked art/episode.mp4"
+          f=art/episode.mp4; SIZE=$(stat -c%s $f)
+          C=$(curl -sS -X POST "$G/$IG_USER_ID/media" --data-urlencode media_type=REELS --data-urlencode upload_type=resumable --data-urlencode "access_token=$TOK")
+          CID=$(echo "$C" | python3 -c 'import json,sys;print(json.load(sys.stdin)["id"])'); URL=$(echo "$C" | python3 -c 'import json,sys;print(json.load(sys.stdin)["uri"])')
+          split -b 4000000 -d $f part_; OFF=0
+          for p in part_*; do curl -sS -X POST "$URL" -H "Authorization: OAuth $TOK" -H "offset: $OFF" -H "file_size: $SIZE" --data-binary @$p; echo; OFF=$((OFF+$(stat -c%s $p))); done
+          sleep 30; curl -sS -G "$G/$CID" --data-urlencode "fields=status_code,status" --data-urlencode "access_token=$TOK"; echo
