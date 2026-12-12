@@ -1,0 +1,25 @@
+name: Instagram upload test (uploads, never publishes)
+on: workflow_dispatch
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: Upload a test clip without publishing
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          TOK: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          ffmpeg -loglevel error -f lavfi -i color=c=0xFFD93B:s=1080x1920:d=5:r=30 -f lavfi -i sine=f=440:r=48000 -t 5 -c:v libx264 -pix_fmt yuv420p -c:a aac -ar 48000 -ac 2 -movflags +faststart t.mp4
+          SIZE=$(stat -c%s t.mp4); V=v25.0; G=https://graph.facebook.com/$V
+          for variant in uri built; do
+            echo "=== variant: $variant"
+            C=$(curl -sS -X POST "$G/$IG_USER_ID/media" --data-urlencode media_type=REELS --data-urlencode upload_type=resumable --data-urlencode "access_token=$TOK")
+            echo "$C" | python3 -c 'import json,sys;d=json.load(sys.stdin);print("container keys:",list(d));print("uri:",d.get("uri","").split("?")[0])'
+            CID=$(echo "$C" | python3 -c 'import json,sys;print(json.load(sys.stdin)["id"])')
+            if [ $variant = uri ]; then URL=$(echo "$C" | python3 -c 'import json,sys;print(json.load(sys.stdin).get("uri",""))'); else URL="https://rupload.facebook.com/ig-api-upload/$V/$CID"; fi
+            curl -sS -X POST "$URL" -H "Authorization: OAuth $TOK" -H "offset: 0" -H "file_size: $SIZE" --data-binary @t.mp4; echo
+            sleep 20
+            curl -sS -G "$G/$CID" --data-urlencode "fields=status_code,status" --data-urlencode "access_token=$TOK"; echo
+          done
