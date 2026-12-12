@@ -13,6 +13,6 @@ for ((si=0; si<N; si++)); do
   echo "file 'clip$si.mp4'" >> "$B/list.txt"
 done
 ffmpeg -y -loglevel error -f concat -safe 0 -i "$B/list.txt" -c copy "$B/video.mp4"
-ffmpeg -y -loglevel error -i "$B/video.mp4" -i "$B/narration.wav" -c:v copy -c:a aac -b:a 160k -shortest -movflags +faststart "$B/episode.mp4"
+ffmpeg -y -loglevel error -i "$B/video.mp4" -i "$B/narration.wav" -c:v copy -c:a aac -b:a 160k -ar 48000 -ac 2 -shortest -movflags +faststart "$B/episode.mp4"
 rm -rf "$B/frames" "$B"/clip*.mp4 "$B/video.mp4"
 echo "Built $B/episode.mp4"

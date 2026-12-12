@@ -1,0 +1,34 @@
+name: Post one episode to Instagram
+on:
+  workflow_dispatch:
+    inputs:
+      episode: { description: "Episode folder, e.g. episodes/0001-mo-banana-tower", required: true }
+      publish: { description: "Publish (unticked = upload only, nothing goes public)", type: boolean, default: false }
+permissions: { contents: write }
+concurrency: { group: post, cancel-in-progress: false }
+jobs:
+  ig:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/cache@v4
+        with: { path: models, key: kokoro-v1.0 }
+      - run: .github/actions-setup.sh
+      - run: pipeline/build.sh "${{ inputs.episode }}"
+      - name: Instagram
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_NO_PUBLISH: ${{ inputs.publish && '0' || '1' }}
+          EP: ${{ inputs.episode }}
+        run: |
+          set -o pipefail
+          IG=$(python pipeline/post_instagram.py "$EP" | tail -1); echo "$IG"
+          if [ "$IG_NO_PUBLISH" = 0 ] && [ -f "$EP/posted.json" ]; then
+            python -c "import json,sys;p=sys.argv[1];d=json.load(open(p));d.pop('instagram_error',None);d.update(json.loads(sys.argv[2]));json.dump(d,open(p,'w'),indent=1)" "$EP/posted.json" "$IG"
+            git config user.name "giggleverse-bot"; git config user.email "actions@users.noreply.github.com"
+            git add "$EP/posted.json"; git commit -m "Posted $(basename $EP) to Instagram"; git push
+          fi
