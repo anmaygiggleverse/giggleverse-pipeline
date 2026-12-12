@@ -1,11 +1,11 @@
 # AnMay Giggleverse: daily episode instructions
 
-This repository makes one animated kids' story a day (ages 4 to 12, English) and posts it to Instagram (@anmaygiggleverse) and YouTube (@anmaygiggleverse) at 6 PM Eastern.
+This repository makes one animated kids' story a day (ages 4 to 12, English) and posts it to Instagram (@anmaygiggleverse) and YouTube (@anmaygiggleverse) at 10 AM Eastern.
 
 ## How a day works
 1. A Claude scheduled task writes the next episode folder on a new branch and opens a pull request.
 2. `Preview episode` renders the video on the pull request and comments a download link.
-3. Merging the pull request approves it. `Post daily episode` runs at 23:00 UTC, builds the oldest episode with no `posted.json`, posts it, and commits `posted.json`.
+3. Merging the pull request approves it. `Post daily episode` runs at 10 AM New York time, builds the oldest episode with no `posted.json`, posts it, and commits `posted.json`.
 
 ## Approval rule
 - Episode 1 was approved by the owner. From episode 2 onward (owner's choice, 2026-12-12): after the strict editor review and the `Preview episode` check passes, merge the pull request yourself (squash). If the check fails or the story fails any rule you cannot fix, leave the pull request open and do not merge.

@@ -1,8 +1,8 @@
 name: Post daily episode
 on:
   schedule:
-    - cron: "0 22 * * *"   # 6 PM EDT (summer)
-    - cron: "0 23 * * *"   # 6 PM EST (winter); the job below skips whichever run isn't 6 PM in New York
+    - cron: "0 14 * * *"   # 10 AM EDT (summer)
+    - cron: "0 15 * * *"   # 10 AM EST (winter); the job below skips whichever run isn't 10 AM in New York
   # Posting only happens when the repository variable POSTING_ENABLED is 'true'.
   workflow_dispatch:
     inputs:
@@ -25,7 +25,7 @@ jobs:
         id: ep
         run: |
           H=$(TZ=America/New_York date +%H)
-          if [ "${{ github.event_name }}" = schedule ] && [ "$H" != 18 ]; then echo "Not 6 PM in New York ($H:00). Skipping."; echo "dir=" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "${{ github.event_name }}" = schedule ] && [ "$H" != 10 ]; then echo "Not 10 AM in New York ($H:00). Skipping."; echo "dir=" >> "$GITHUB_OUTPUT"; exit 0; fi
           echo "dir=$(python pipeline/next_episode.py)" >> "$GITHUB_OUTPUT"
       - name: Nothing to post
         if: steps.ep.outputs.dir == ''
