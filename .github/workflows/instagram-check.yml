@@ -15,7 +15,7 @@ jobs:
           [ -n "$IG_ACCESS_TOKEN" ] && echo "IG_ACCESS_TOKEN present" || { echo "IG_ACCESS_TOKEN MISSING"; exit 1; }
           G=https://graph.facebook.com/v25.0
           echo "--- Account"
-          curl -sS -G "$G/$IG_USER_ID" --data-urlencode "fields=username,account_type,media_count" --data-urlencode "access_token=$IG_ACCESS_TOKEN" | tee acct.json
+          curl -sS -G "$G/$IG_USER_ID" --data-urlencode "fields=username,media_count" --data-urlencode "access_token=$IG_ACCESS_TOKEN" | tee acct.json
           echo
           grep -q '"username"' acct.json || { echo "Account read FAILED"; exit 1; }
           echo "--- Token (type, expiry, scopes)"
