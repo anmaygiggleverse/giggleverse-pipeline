@@ -2,7 +2,7 @@ name: Post daily episode
 on:
   schedule:
     - cron: "0 14 * * *"   # 10 AM EDT (summer)
-    - cron: "0 15 * * *"   # 10 AM EST (winter); the job below skips whichever run isn't 10 AM in New York
+    - cron: "0 15 * * *"   # 10 AM EST (winter); the job below posts once per New York day, from 9:45 AM
   # Posting only happens when the repository variable POSTING_ENABLED is 'true'.
   workflow_dispatch:
     inputs:
@@ -24,8 +24,22 @@ jobs:
       - name: Pick the next approved episode
         id: ep
         run: |
-          H=$(TZ=America/New_York date +%H)
-          if [ "${{ github.event_name }}" = schedule ] && [ "$H" != 10 ]; then echo "Not 10 AM in New York ($H:00). Skipping."; echo "dir=" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # Two daily triggers (14:00 and 15:00 UTC) cover 10 AM New York in summer and winter; GitHub can start them late.
+          # A scheduled run posts if it's 9:45 AM or later in New York and nothing has been posted yet today (New York date).
+          if [ "${{ github.event_name }}" = schedule ]; then
+            HM=$(TZ=America/New_York date +%H%M); TODAY=$(TZ=America/New_York date +%F)
+            if [ "$HM" -lt 0945 ]; then echo "Too early in New York ($HM). Skipping."; echo "dir=" >> "$GITHUB_OUTPUT"; exit 0; fi
+            if python - "$TODAY" <<'PY'
+          import glob, json, sys, datetime, zoneinfo
+          ny = zoneinfo.ZoneInfo("America/New_York")
+          for f in glob.glob("episodes/*/posted.json"):
+              t = json.load(open(f)).get("posted_at", "").rstrip("Z")
+              if t and datetime.datetime.fromisoformat(t).replace(tzinfo=datetime.timezone.utc).astimezone(ny).date().isoformat() == sys.argv[1]:
+                  sys.exit(0)
+          sys.exit(1)
+          PY
+            then echo "Already posted today. Skipping."; echo "dir=" >> "$GITHUB_OUTPUT"; exit 0; fi
+          fi
           echo "dir=$(python pipeline/next_episode.py)" >> "$GITHUB_OUTPUT"
       - name: Nothing to post
         if: steps.ep.outputs.dir == ''
