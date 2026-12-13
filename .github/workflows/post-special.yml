@@ -1,0 +1,44 @@
+name: Post special (prebuilt video)
+# Posts a finished video from specials/<name>/ (meta.json with video_url) to YouTube and Instagram.
+# Specials do not count toward the daily episode schedule.
+on:
+  workflow_dispatch:
+    inputs:
+      special: { description: "Folder, e.g. specials/3d-0001-mo-slippery-slide", required: true }
+      publish: { description: "Publish (unticked = dry run, nothing goes public)", type: boolean, default: false }
+permissions: { contents: write }
+concurrency: { group: post, cancel-in-progress: false }
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q requests google-api-python-client google-auth
+      - name: Fetch video
+        env: { EP: "${{ inputs.special }}" }
+        run: |
+          U=$(python -c "import json,sys;print(json.load(open(sys.argv[1]+'/meta.json'))['video_url'])" "$EP")
+          for i in $(seq 1 20); do curl -fsI "$U" >/dev/null && break; sleep 15; done
+          mkdir -p "$EP/build" && curl -fsSL "$U" -o "$EP/build/episode.mp4" && ls -l "$EP/build"
+          echo "VIDEO_URL=$U" >> "$GITHUB_ENV"
+      - name: Post
+        if: inputs.publish && vars.POSTING_ENABLED == 'true'
+        env:
+          EP: ${{ inputs.special }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          set -o pipefail
+          test ! -f "$EP/posted.json" || { echo "Already posted."; exit 1; }
+          YT=$(python pipeline/post_youtube.py "$EP" | tail -1); echo "$YT"
+          IG=$(IG_VIDEO_URL="$VIDEO_URL" python pipeline/post_instagram.py "$EP" | tail -1) || IG='{"instagram_error":"failed, see log"}'
+          echo "$IG"
+          python -c "import json,sys,datetime;d={**json.loads(sys.argv[1]),**json.loads(sys.argv[2]),'posted_at':datetime.datetime.utcnow().isoformat()+'Z'};json.dump(d,open(sys.argv[3],'w'),indent=1)" "$YT" "$IG" "$EP/posted.json"
+          git config user.name "giggleverse-bot"; git config user.email "actions@users.noreply.github.com"
+          git add "$EP/posted.json"; git commit -m "Posted $(basename $EP)"; git push

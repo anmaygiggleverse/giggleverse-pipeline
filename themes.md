@@ -3,3 +3,4 @@
 |---|---|---|---|---|
 | 1 | 2026-12-12 | Mo and the Great Banana Tower | sharing | Sharing makes good things even better. |
 | 2 | 2026-12-12 | Mo and the Speedy Seed | patience | Good things take time, so be patient. |
+| 3D-1 (special) | 2026-12-13 | Mo and the Slippery Slide | taking turns | Taking turns makes play more fun for everyone. |
