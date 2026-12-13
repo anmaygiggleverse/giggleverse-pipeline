@@ -1,1 +1,98 @@
-[{"name":"s3","image_url":"https://anmaygiggleverse.github.io/w/s3.jpg","prompt":"3D animated cartoon. The cute baby elephant with the blue scarf droops his big ears and looks sad and sorry, sniffles, then the monkey and the girl lean in and gently pat him. Gentle camera push in, smooth natural motion.","seconds":5}]
+[
+ {
+  "name": "1a",
+  "image_url": "https://anmaygiggleverse.github.io/w/s1.jpg",
+  "prompt": "3D animated cartoon, smooth natural motion, expressive faces. The friends walk toward the picnic table waving happily, the grandfather waves, balloons sway in the breeze, camera slowly pushes in.",
+  "seconds": 5
+ },
+ {
+  "name": "1b",
+  "image_url": "https://anmaygiggleverse.github.io/w/s1.jpg",
+  "prompt": "3D animated cartoon, smooth natural motion, expressive faces. The little monkey hops excitedly, the baby elephant flaps its big ears and trots forward, the girl skips, camera gently pans.",
+  "seconds": 5
+ },
+ {
+  "name": "2a",
+  "image_url": "https://anmaygiggleverse.github.io/w/s6.jpg",
+  "prompt": "3D animated cartoon, smooth natural motion, expressive faces. The baby elephant's trunk twitches, he takes a big breath and does a huge silly sneeze toward the cake, the candles blow out with little smoke curls and a splat of white frosting lands on the monkey's face.",
+  "seconds": 5
+ },
+ {
+  "name": "2b",
+  "image_url": "https://anmaygiggleverse.github.io/w/s7.jpg",
+  "prompt": "3D animated cartoon, smooth natural motion, expressive faces. The little monkey blinks, licks frosting off his face and grins, then everyone bursts out laughing and the grandfather chuckles.",
+  "seconds": 5
+ },
+ {
+  "name": "3a",
+  "image_url": "https://anmaygiggleverse.github.io/w/s3.jpg",
+  "prompt": "3D animated cartoon, smooth natural motion, expressive faces. The baby elephant droops his big ears and looks sad and sorry, sniffles and talks softly.",
+  "seconds": 5
+ },
+ {
+  "name": "3b",
+  "image_url": "https://anmaygiggleverse.github.io/w/s3.jpg",
+  "prompt": "3D animated cartoon, smooth natural motion, expressive faces. The monkey and the girl lean in and gently pat the baby elephant's head, and the elephant looks up hopefully.",
+  "seconds": 5
+ },
+ {
+  "name": "4a",
+  "image_url": "https://anmaygiggleverse.github.io/w/s4.jpg",
+  "prompt": "3D animated cartoon, smooth natural motion, expressive faces. The grandfather laughs warmly and talks while gently patting the baby elephant's trunk.",
+  "seconds": 5
+ },
+ {
+  "name": "4b",
+  "image_url": "https://anmaygiggleverse.github.io/w/s4.jpg",
+  "prompt": "3D animated cartoon, smooth natural motion, expressive faces. The baby elephant breaks into a big happy smile and curls his trunk around the grandfather's hand.",
+  "seconds": 5
+ },
+ {
+  "name": "5a",
+  "image_url": "https://anmaygiggleverse.github.io/w/s5.jpg",
+  "prompt": "3D animated cartoon, smooth natural motion, expressive faces. The girl raises one finger with an excited idea and talks happily, bouncing a little.",
+  "seconds": 5
+ },
+ {
+  "name": "5b",
+  "image_url": "https://anmaygiggleverse.github.io/w/s5.jpg",
+  "prompt": "3D animated cartoon, smooth natural motion, expressive faces. The little monkey grins cheekily and licks frosting from his spoon while the girl giggles.",
+  "seconds": 5
+ },
+ {
+  "name": "6a",
+  "image_url": "https://anmaygiggleverse.github.io/w/s6.jpg",
+  "prompt": "3D animated cartoon, smooth natural motion, expressive faces. The girl carefully pushes candles into the birthday cake while the monkey smooths the frosting with a spoon.",
+  "seconds": 5
+ },
+ {
+  "name": "6b",
+  "image_url": "https://anmaygiggleverse.github.io/w/s6.jpg",
+  "prompt": "3D animated cartoon, smooth natural motion, expressive faces. The baby elephant proudly holds his blue scarf near his trunk and nods, the monkey sneakily licks his finger.",
+  "seconds": 5
+ },
+ {
+  "name": "7a",
+  "image_url": "https://anmaygiggleverse.github.io/w/s7.jpg",
+  "prompt": "3D animated cartoon, smooth natural motion, expressive faces. The grandfather blows out the birthday candles and everyone cheers with arms up as confetti falls.",
+  "seconds": 5
+ },
+ {
+  "name": "7b",
+  "image_url": "https://anmaygiggleverse.github.io/w/s7.jpg",
+  "prompt": "3D animated cartoon, smooth natural motion, expressive faces. The baby elephant does a tiny polite sneeze into his blue scarf, and everyone laughs and claps.",
+  "seconds": 5
+ },
+ {
+  "name": "8a",
+  "image_url": "https://anmaygiggleverse.github.io/w/s8.jpg",
+  "prompt": "3D animated cartoon, smooth natural motion, expressive faces. All four friends smile and wave at the camera in the warm sunset light.",
+  "seconds": 5
+ },
+ {
+  "name": "8b",
+  "image_url": "https://anmaygiggleverse.github.io/w/s8.jpg",
+  "prompt": "3D animated cartoon, smooth natural motion, expressive faces. The friends hug together and wave goodbye as the camera slowly pulls back.",
+  "seconds": 5
+ }
+]

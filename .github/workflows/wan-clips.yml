@@ -8,12 +8,13 @@ jobs:
   wan:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    strategy: { fail-fast: false, matrix: { part: [0, 1, 2, 3] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -q gradio_client
-      - run: python tools/wan_clip.py "${{ inputs.jobs }}" out
+      - run: python tools/wan_clip.py "${{ inputs.jobs }}" out ${{ matrix.part }} 4
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: wan-clips, path: out, retention-days: 7 }
+        with: { name: wan-clips-${{ matrix.part }}, path: out, retention-days: 7 }

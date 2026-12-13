@@ -4,6 +4,7 @@ import json, sys, os, shutil, time
 from gradio_client import Client, handle_file
 SPACES = os.environ.get("WAN_SPACES", "zerogpu-aoti/wan2-2-fp8da-aoti-faster,r3gm/wan2-2-fp8da-aoti-preview,r3gm/wan2-2-fp8da-aoti-preview2").split(",")
 jobs = json.load(open(sys.argv[1])); out = sys.argv[2]; os.makedirs(out, exist_ok=True)
+if len(sys.argv) > 4: k, n = int(sys.argv[3]), int(sys.argv[4]); jobs = jobs[k::n]
 clients = {}
 for j in jobs:
     dest = os.path.join(out, j["name"] + ".mp4")
