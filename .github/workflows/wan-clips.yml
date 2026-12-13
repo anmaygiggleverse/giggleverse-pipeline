@@ -17,4 +17,7 @@ jobs:
       - run: python tools/wan_clip.py "${{ inputs.jobs }}" out ${{ matrix.part }} 4
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: wan-clips-${{ matrix.part }}, path: out, retention-days: 7 }
+        with:
+          name: wan-clips-${{ matrix.part }}
+          path: out
+          retention-days: 7
