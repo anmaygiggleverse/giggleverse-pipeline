@@ -20,9 +20,13 @@ Create `episodes/NNNN-short-slug/` (next number, 4 digits) with three files. Cop
 - `scenes.py`: `from rig import *` and a `SCENES` list with one function per scene, `def sN(c)` returning SVG for time `c.t`. Use the rig in `pipeline/rig.py`: `background`, `tree`, `monkey`, `tortoise`, `elephant`, `fly`, `banana`, `heap_pos`, `tower_pos`, `burst`, `blanket`, plus `c.op(SPEAKER)` for talking mouths, `c.blink(seed)`, `c.st(i)`/`c.en(i)` for line times, `c.u(a, b)` for eased progress, `lerp`, `ease`, `bob`. Characters must move in every scene (walk in, gesture, react) and the speaking character's mouth must use `c.op`. New props are fine: add small helper functions in the episode's scenes.py.
 
 ## Learning video rules (all must pass)
-- Teach one clear topic for curious kids aged 4 to 12, in 3 or 4 simple, true facts. Rotate subjects: science, nature and animals, space, the human body and healthy habits, numbers and shapes, words and language, how things work, and the world's places and cultures (respectful, no stereotypes).
-- Facts must be accurate and current: check anything you are not certain of with a web search. No made-up numbers. Keep it simple but never wrong.
-- Shape: Mo asks a curious or silly question, Tilly (or Mum) explains, Bongo tries it out or gets it charmingly wrong, and they work it out together. Show each fact with simple drawings (new props in scenes.py: diagrams, labels, counting objects, shapes).
+- Teach one clear habit for kids aged 4 to 12, in 3 or 4 simple, true steps or reasons. Topics come ONLY from these three areas (owner's choice, 2026-12-13), rotating between them:
+  - Healthy habits: washing hands, brushing teeth, drinking water, healthy snacks, sleep, covering coughs and sneezes, staying active, sun safety, tidy room.
+  - Good manners: please and thank you, saying sorry, sharing, taking turns, listening, waiting patiently, being kind to friends, helping at home.
+  - Basic etiquette: table manners, greeting people, knocking before entering, indoor voice, phone and screen manners, being a good guest, queueing, saying excuse me.
+- Pick a specific habit each day (not just the area), and never one used in the last 60 days.
+- Advice must be accurate (for health habits, follow mainstream guidance such as 20 seconds of handwashing or brushing twice a day for 2 minutes; check with a web search when unsure). No made-up numbers. Keep it simple but never wrong.
+- Shape: Mo asks a curious or silly question, Tilly (or Mum) explains, Bongo tries it out or gets it charmingly wrong, and they work it out together. Show each step with simple drawings (new props in scenes.py: a sink and bubbles, a toothbrush, a plate, a door, step numbers).
 - Still funny and gentle: silly mix-ups, wordplay and slapstick that is safe to copy. No violence, scary content, insults as jokes, unsafe experiments or stunts, brand names, real people, or romance. Anything kids might try at home must be safe and need no adult-only tools.
 - Recurring cast: Mo the monkey (big-hearted, impulsive), Tilly the tortoise (calm, kind, a bit clever), Bongo the baby elephant (cheerful, clumsy, generous), Mo's Mum (warm, says "Mo!"). Other animals may appear if drawn with simple shapes.
 - Do not repeat a topic used in the last 60 days: check `themes.md` and add a line for the new episode.
