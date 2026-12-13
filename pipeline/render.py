@@ -32,7 +32,7 @@ def caption(si, li):
         block(d, wrap(d, META["title"], F(112), 900), F(112), 480, "#FFD93B", (10, "#6B3E12"))
         d.text((540, 150), "AnMay Giggleverse", font=F(50), fill="#fff", anchor="mm", stroke_width=6, stroke_fill="#2F7A39")
     elif si == last:
-        d.text((540, 330), "Moral of the story", font=F(64), fill="#fff", anchor="mm", stroke_width=7, stroke_fill="#2F7A39")
+        d.text((540, 330), META.get("end_label", "Moral of the story"), font=F(64), fill="#fff", anchor="mm", stroke_width=7, stroke_fill="#2F7A39")
         block(d, wrap(d, META["moral"], F(96), 920), F(96), 560, "#FFD93B", (10, "#6B3E12"))
     elif li is not None:
         l = TL[si]["lines"][li]; f = F(56); lines = wrap(d, l["text"], f, 880); h = len(lines) * 56 * 1.22 + 60; cy = 1720
