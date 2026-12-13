@@ -1,0 +1,19 @@
+name: Make Wan 2.2 clips (free test)
+on:
+  workflow_dispatch:
+    inputs:
+      jobs: { description: "Path to jobs json", required: true }
+permissions: { contents: read }
+jobs:
+  wan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q gradio_client
+      - run: python tools/wan_clip.py "${{ inputs.jobs }}" out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: wan-clips, path: out, retention-days: 7 }
