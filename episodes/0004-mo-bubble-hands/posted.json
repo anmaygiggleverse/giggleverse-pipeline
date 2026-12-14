@@ -1,6 +1,12 @@
 {
- "youtube_id": "Msj4F1-azTY",
- "url": "https://youtube.com/shorts/Msj4F1-azTY",
- "instagram_id": "18128860381715070",
- "posted_at": "2026-12-14T15:51:48.985142Z"
+ "youtube_id": "4HkZqwMduVU",
+ "url": "https://youtube.com/shorts/4HkZqwMduVU",
+ "instagram_id": "18120731873001818",
+ "posted_at": "2026-12-14T15:51:48.985142Z",
+ "reposted_at": "2026-12-14T18:34:25.479093Z",
+ "replaced": {
+  "youtube_id": "Msj4F1-azTY",
+  "instagram_id": "18128860381715070"
+ },
+ "old_instagram_delete": "{\"error\":{\"message\":\"(#10) Insufficient permissions to access this data\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AUrAMJrufjDMfotd2w6kvdw\"}}"
 }
