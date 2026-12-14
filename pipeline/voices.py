@@ -1,21 +1,31 @@
 """Record narration for an episode with Kokoro (free, Apache 2.0) and write timeline.json.
 Usage: python pipeline/voices.py episodes/0001-xyz"""
-import json, os, sys, numpy as np, soundfile as sf
+import json, os, subprocess, sys, tempfile, numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
 ep = sys.argv[1]; out = os.path.join(ep, "build"); os.makedirs(out, exist_ok=True)
 models = os.environ.get("KOKORO_DIR", "models")
 k = Kokoro(f"{models}/kokoro-v1.0.onnx", f"{models}/voices-v1.0.bin")
-# Cast voices. Keep these fixed so characters sound the same every day.
-V = {"N": ("af_heart", 0.92, "en-us"), "MO": ("am_puck", 1.05, "en-us"), "MUM": ("af_nicole", 0.95, "en-us"),
-     "TILLY": ("bf_emma", 0.9, "en-gb"), "BONGO": ("am_echo", 0.95, "en-us")}
+# Cast voices (voice, speed, accent, pitch shift in semitones). Keep these fixed so characters sound the same every day.
+# Kid-friendly cast (owner's choice, 2026-12-14): the clearest, warmest Kokoro voices, with the young characters
+# gently pitched up so they sound like small, cute cartoon kids instead of grown men.
+V = {"N": ("af_heart", 0.9, "en-us", 0), "MO": ("af_bella", 1.0, "en-us", 3), "MUM": ("af_sarah", 0.92, "en-us", 0),
+     "TILLY": ("bf_emma", 0.9, "en-gb", 1.5), "BONGO": ("af_nova", 0.95, "en-us", 4)}
+def pitch(a, semis):
+    if not semis: return a
+    with tempfile.TemporaryDirectory() as d:
+        sf.write(f"{d}/i.wav", a, 24000)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{d}/i.wav", "-af", f"rubberband=pitch={2 ** (semis / 12):.5f}:formant=shifted", f"{d}/o.wav"], check=True)
+        return sf.read(f"{d}/o.wav", dtype="float32")[0]
+# Soft, pleasant finish: trim rumble, smooth harsh "s" sounds and the 3 to 6 kHz edge, add a little warmth, even loudness.
+SOFTEN = "highpass=f=90,deesser=i=0.4,equalizer=f=4200:t=q:w=1.2:g=-3,equalizer=f=220:t=q:w=1:g=2,highshelf=f=9000:g=-2,acompressor=threshold=-20dB:ratio=2.5:attack=15:release=200,loudnorm=I=-16:TP=-1.5:LRA=9,aresample=24000"
 script = json.load(open(os.path.join(ep, "script.json")))
 SR, FPS, LEAD, GAP, TAIL = 24000, 30, 0.35, 0.25, 0.6
 timeline, audio = [], []
 for si, lines in enumerate(script):
     clips, info, t = [], [], LEAD
     for spk, text in lines:
-        v, sp, lang = V[spk]
-        a, sr = k.create(text, voice=v, speed=sp, lang=lang)
+        v, sp, lang, semis = V[spk]
+        a, sr = k.create(text, voice=v, speed=sp, lang=lang); a = pitch(a, semis)
         d = len(a) / SR; hop = SR // FPS
         rms = [float(np.sqrt(np.mean(a[i:i + hop] ** 2))) for i in range(0, len(a), hop)]
         m = max(rms) or 1
@@ -27,6 +37,7 @@ for si, lines in enumerate(script):
     for st, a in clips:
         i = int(st * SR); buf[i:i + len(a)] += a
     audio.append(buf); timeline.append({"dur": dur, "lines": info})
-sf.write(os.path.join(out, "narration.wav"), np.concatenate(audio), SR)
+raw = os.path.join(out, "narration_raw.wav"); sf.write(raw, np.concatenate(audio), SR)
+subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", SOFTEN, "-ac", "1", os.path.join(out, "narration.wav")], check=True); os.remove(raw)
 json.dump(timeline, open(os.path.join(out, "timeline.json"), "w"))
 print(f"{len(script)} scenes, {sum(s['dur'] for s in timeline):.1f}s")
