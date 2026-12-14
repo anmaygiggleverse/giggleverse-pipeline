@@ -1,0 +1,66 @@
+name: Repost an episode (new version)
+# Builds an already-posted episode again from the current script and voices, posts the new version to YouTube and
+# Instagram, then deletes the old Instagram reel. The old YouTube video is deleted by hand in YouTube Studio
+# (the YouTube token can only upload). Runs only when the owner asks for a repost.
+on:
+  workflow_dispatch:
+    inputs:
+      episode: { description: "Episode folder, e.g. episodes/0004-mo-bubble-hands", required: true }
+      publish: { description: "Publish (unticked = build only)", type: boolean, default: false }
+permissions: { contents: write }
+concurrency: { group: post, cancel-in-progress: false }
+jobs:
+  repost:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/cache@v4
+        with: { path: models, key: kokoro-v1.0 }
+      - run: .github/actions-setup.sh
+      - run: pipeline/build.sh "${{ inputs.episode }}"
+      - uses: actions/upload-artifact@v4
+        with: { name: reposted-video, path: "${{ inputs.episode }}/build/episode.mp4", retention-days: 30 }
+      - name: Post new version, delete old Instagram reel
+        if: inputs.publish && vars.POSTING_ENABLED == 'true'
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          PAGES_TOKEN: ${{ secrets.PAGES_TOKEN }}
+          EP: ${{ inputs.episode }}
+        run: |
+          set -o pipefail
+          OLD="$EP/posted.json"; [ -f "$OLD" ] && cp "$OLD" /tmp/old.json || echo '{}' > /tmp/old.json
+          YT=$(python pipeline/post_youtube.py "$EP" | tail -1); echo "YouTube: $YT"
+          NAME="$(basename "$EP")-v2.mp4"
+          git clone -q --depth 1 "https://x-access-token:${PAGES_TOKEN}@github.com/anmaygiggleverse/anmaygiggleverse.github.io.git" /tmp/pages
+          mkdir -p /tmp/pages/v && cp "$EP/build/episode.mp4" "/tmp/pages/v/$NAME"
+          (cd /tmp/pages && git config user.name "giggleverse-bot" && git config user.email "actions@users.noreply.github.com" && git add v && git commit -qm "Video for $NAME" && git push -q)
+          U="https://anmaygiggleverse.github.io/v/$NAME"
+          for i in $(seq 1 40); do curl -sfI "$U" >/dev/null && break; sleep 15; done
+          IG=$(IG_VIDEO_URL="$U" python pipeline/post_instagram.py "$EP" | tail -1) || IG='{"instagram_error": true}'
+          echo "Instagram: $IG"
+          (cd /tmp/pages && git rm -q "v/$NAME" && git commit -qm "Remove posted video $NAME" && git push -q) || true
+          OLDIG=$(python -c "import json;print(json.load(open('/tmp/old.json')).get('instagram_id',''))")
+          DEL='"not tried"'
+          if [ -n "$OLDIG" ] && ! echo "$IG" | grep -q instagram_error; then
+            DEL=$(curl -sS -X DELETE "https://graph.facebook.com/v25.0/$OLDIG?access_token=$IG_ACCESS_TOKEN" | python -c "import sys,json;print(json.dumps(sys.stdin.read()))")
+            echo "Delete old Instagram reel $OLDIG: $DEL"
+          fi
+          python - "$YT" "$IG" "$DEL" "$OLD" <<'PY'
+          import json, sys, datetime
+          yt, ig, dele, p = json.loads(sys.argv[1]), json.loads(sys.argv[2]), json.loads(sys.argv[3]), sys.argv[4]
+          old = json.load(open("/tmp/old.json"))
+          d = {**yt, **ig, "posted_at": old.get("posted_at") or datetime.datetime.utcnow().isoformat() + "Z",
+               "reposted_at": datetime.datetime.utcnow().isoformat() + "Z",
+               "replaced": {k: old[k] for k in ("youtube_id", "instagram_id") if k in old}, "old_instagram_delete": dele}
+          json.dump(d, open(p, "w"), indent=1)
+          PY
+          cat "$OLD"
+          git config user.name "giggleverse-bot"; git config user.email "actions@users.noreply.github.com"
+          git add "$OLD"; git commit -m "Reposted $(basename $EP) with new voices"; git push
