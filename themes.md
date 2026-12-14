@@ -5,3 +5,4 @@
 | 2 | 2026-12-12 | Mo and the Speedy Seed | patience | Good things take time, so be patient. |
 | 3D-1 (special) | 2026-12-13 | Mo and the Slippery Slide | taking turns | Taking turns makes play more fun for everyone. |
 | 3 | 2026-12-13 | Mo and the Three Plums | listening | Listen all the way to the end before you rush off. |
+| 4 | 2026-12-14 | Mo and the Bubble Hands | washing hands (healthy habits) | Wash hands with soap for 20 seconds. |
