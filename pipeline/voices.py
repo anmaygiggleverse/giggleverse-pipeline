@@ -5,16 +5,17 @@ from kokoro_onnx import Kokoro
 ep = sys.argv[1]; out = os.path.join(ep, "build"); os.makedirs(out, exist_ok=True)
 models = os.environ.get("KOKORO_DIR", "models")
 k = Kokoro(f"{models}/kokoro-v1.0.onnx", f"{models}/voices-v1.0.bin")
-# Cast voices (voice, speed, accent, pitch shift in semitones). Keep these fixed so characters sound the same every day.
-# Kid-friendly cast (owner's choice, 2026-12-14): the clearest, warmest Kokoro voices, with the young characters
-# gently pitched up so they sound like small, cute cartoon kids instead of grown men.
-V = {"N": ("af_heart", 0.9, "en-us", 0), "MO": ("af_bella", 1.0, "en-us", 3), "MUM": ("af_sarah", 0.92, "en-us", 0),
-     "TILLY": ("bf_emma", 0.9, "en-gb", 1.5), "BONGO": ("af_nova", 0.95, "en-us", 4)}
-def pitch(a, semis):
+# Cast voices (voice, speed, accent, pitch shift in semitones, formant). Keep these fixed so characters sound the same every day.
+# Kid-friendly cast picked by the owner from a voice sample on 2026-12-14 (Mo 1, Bongo 1, Mum 1):
+# Mo and Bongo are soft voices raised so they sound like small, cute kids; Mum is the warmest, calmest voice.
+V = {"N": ("af_heart", 0.9, "en-us", 0, "shifted"), "MO": ("af_sky", 1.1, "en-us", 5, "shifted"),
+     "MUM": ("af_heart", 0.88, "en-us", 1, "preserved"), "TILLY": ("bf_emma", 0.9, "en-gb", 1.5, "shifted"),
+     "BONGO": ("af_nova", 1.0, "en-us", 6, "shifted")}
+def pitch(a, semis, formant):
     if not semis: return a
     with tempfile.TemporaryDirectory() as d:
         sf.write(f"{d}/i.wav", a, 24000)
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{d}/i.wav", "-af", f"rubberband=pitch={2 ** (semis / 12):.5f}:formant=shifted", f"{d}/o.wav"], check=True)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{d}/i.wav", "-af", f"rubberband=pitch={2 ** (semis / 12):.5f}:formant={formant}", f"{d}/o.wav"], check=True)
         return sf.read(f"{d}/o.wav", dtype="float32")[0]
 # Soft, pleasant finish: trim rumble, smooth harsh "s" sounds and the 3 to 6 kHz edge, add a little warmth, even loudness.
 SOFTEN = "highpass=f=90,deesser=i=0.4,equalizer=f=4200:t=q:w=1.2:g=-3,equalizer=f=220:t=q:w=1:g=2,highshelf=f=9000:g=-2,acompressor=threshold=-20dB:ratio=2.5:attack=15:release=200,loudnorm=I=-16:TP=-1.5:LRA=9,aresample=24000"
@@ -24,8 +25,8 @@ timeline, audio = [], []
 for si, lines in enumerate(script):
     clips, info, t = [], [], LEAD
     for spk, text in lines:
-        v, sp, lang, semis = V[spk]
-        a, sr = k.create(text, voice=v, speed=sp, lang=lang); a = pitch(a, semis)
+        v, sp, lang, semis, fm = V[spk]
+        a, sr = k.create(text, voice=v, speed=sp, lang=lang); a = pitch(a, semis, fm)
         d = len(a) / SR; hop = SR // FPS
         rms = [float(np.sqrt(np.mean(a[i:i + hop] ** 2))) for i in range(0, len(a), hop)]
         m = max(rms) or 1

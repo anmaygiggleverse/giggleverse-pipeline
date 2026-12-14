@@ -28,7 +28,7 @@ Create `episodes/NNNN-short-slug/` (next number, 4 digits) with three files. Cop
 - Advice must be accurate (for health habits, follow mainstream guidance such as 20 seconds of handwashing or brushing twice a day for 2 minutes; check with a web search when unsure). No made-up numbers. Keep it simple but never wrong.
 - Shape: Mo asks a curious or silly question, Tilly (or Mum) explains, Bongo tries it out or gets it charmingly wrong, and they work it out together. Show each step with simple drawings (new props in scenes.py: a sink and bubbles, a toothbrush, a plate, a door, step numbers).
 - Still funny and gentle: silly mix-ups, wordplay and slapstick that is safe to copy. No violence, scary content, insults as jokes, unsafe experiments or stunts, brand names, real people, or romance. Anything kids might try at home must be safe and need no adult-only tools.
-- Recurring cast: Mo the monkey (big-hearted, impulsive), Tilly the tortoise (calm, kind, a bit clever), Bongo the baby elephant (cheerful, clumsy, generous), Mo's Mum (warm, says "Mo!"). Other animals may appear if drawn with simple shapes.
+- Recurring cast: Mo the monkey (big-hearted, impulsive), Tilly the tortoise (calm, kind, a bit clever), Bongo the baby elephant (cheerful, clumsy, generous), Mo's Mum (warm and gentle, says "Mo, sweetie!"; her lines are always soft and kind, never sharp or bossy). Other animals may appear if drawn with simple shapes.
 - Do not repeat a topic used in the last 60 days: check `themes.md` and add a line for the new episode.
 - Before opening the pull request, review the script once more as a strict children's editor and fact-checker against these rules, and rewrite if anything fails.
 
