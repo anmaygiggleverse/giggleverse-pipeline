@@ -8,3 +8,4 @@
 | 3 | 2026-12-13 | Mo and the Three Plums | listening | Listen all the way to the end before you rush off. |
 | 4 | 2026-12-14 | Mo and the Bubble Hands | washing hands (healthy habits) | Wash hands with soap for 20 seconds. |
 | 5 | 2026-12-15 | Mo and the Knock-Knock Door | knocking before entering (basic etiquette) | Knock gently, then wait for an answer. |
+| 6 | 2026-12-16 | Mo and the Magic Words | saying please and thank you (good manners) | Say please when you ask, and thank you for help. |
