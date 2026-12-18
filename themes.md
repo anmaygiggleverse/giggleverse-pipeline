@@ -11,3 +11,4 @@
 | 5 | 2026-12-15 | Mo and the Knock-Knock Door | knocking before entering (basic etiquette) | Knock gently, then wait for an answer. |
 | 6 | 2026-12-16 | Mo and the Magic Words | saying please and thank you (good manners) | Say please when you ask, and thank you for help. |
 | 7 | 2026-12-17 | Mo and the Sparkly Smile | brushing teeth (healthy habits) | Brush your teeth twice a day for two minutes. |
+| 8 | 2026-12-18 | Mo and the Indoor Voice | using an indoor voice (basic etiquette) | Inside, use a soft indoor voice, and walk over instead of shouting. |
