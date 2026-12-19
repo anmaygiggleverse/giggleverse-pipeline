@@ -12,3 +12,4 @@
 | 6 | 2026-12-16 | Mo and the Magic Words | saying please and thank you (good manners) | Say please when you ask, and thank you for help. |
 | 7 | 2026-12-17 | Mo and the Sparkly Smile | brushing teeth (healthy habits) | Brush your teeth twice a day for two minutes. |
 | 8 | 2026-12-18 | Mo and the Indoor Voice | using an indoor voice (basic etiquette) | Inside, use a soft indoor voice, and walk over instead of shouting. |
+| 9 | 2026-12-19 | Mo and the Helping Hands | helping at home (good manners) | Look around, ask how you can help, and finish the job. |
