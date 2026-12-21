@@ -6,6 +6,7 @@
 | 3D-1 (special) | 2026-12-13 | Mo and the Slippery Slide | taking turns | Taking turns makes play more fun for everyone. |
 | 3D-2 (special) | 2026-12-15 | Bongo's Big Birthday Sneeze | saying sorry and fixing mistakes | Everyone makes mistakes. Say sorry and help make things right. |
 | 3D-3 (special) | 2026-12-17 | Mo and the Muddy Footprints | honesty and telling the truth | Telling the truth is brave, and it makes things better. |
+| 3D-4 (special) | 2026-12-21 | Mo and the Shy New Friend | kindness to a new friend | A kind hello can turn a stranger into a friend. |
 | 3 | 2026-12-13 | Mo and the Three Plums | listening | Listen all the way to the end before you rush off. |
 | 4 | 2026-12-14 | Mo and the Bubble Hands | washing hands (healthy habits) | Wash hands with soap for 20 seconds. |
 | 5 | 2026-12-15 | Mo and the Knock-Knock Door | knocking before entering (basic etiquette) | Knock gently, then wait for an answer. |
