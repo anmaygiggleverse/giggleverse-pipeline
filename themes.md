@@ -16,3 +16,4 @@
 | 9 | 2026-12-19 | Mo and the Helping Hands | helping at home (good manners) | Look around, ask how you can help, and finish the job. |
 | 10 | 2026-12-20 | Mo and the Achoo Elbow | covering coughs and sneezes (healthy habits) | Use a tissue or your elbow, then wash your hands. |
 | 11 | 2026-12-21 | Mo and the Big Squeeze | saying excuse me (basic etiquette) | Say excuse me to get past, to speak up after a pause, and after a burp or a bump. |
+| 12 | 2026-12-22 | Mo and the Banana Bowling | being a good sport (good manners) | Win or lose, be kind and say good game. |
