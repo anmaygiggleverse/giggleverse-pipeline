@@ -1,8 +1,11 @@
 """Publish an episode as an Instagram Reel (resumable upload of the local file).
 Needs env: IG_USER_ID, IG_ACCESS_TOKEN (Facebook Login for Business token). Usage: python pipeline/post_instagram.py episodes/0001-xyz"""
 import json, os, subprocess, sys, time, requests
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cta
 V = os.environ.get("GRAPH_VERSION", "v25.0"); G = f"https://graph.facebook.com/{V}"
 ep = sys.argv[1]; meta = json.load(open(os.path.join(ep, "meta.json")))
+meta["instagram_caption"] = cta.add(meta["instagram_caption"], cta.IG)
 uid, tok = os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"]
 path = os.path.join(ep, "build", "episode.mp4"); size = os.path.getsize(path) if os.path.exists(path) else 0
 def ok(r):

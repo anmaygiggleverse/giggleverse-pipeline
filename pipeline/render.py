@@ -23,6 +23,12 @@ def block(d, lines, font, cy, fill, stroke):
     lh = font.size * 1.22; y = cy - lh * len(lines) / 2
     for ln in lines:
         d.text((540, y + lh / 2), ln, font=font, fill=fill, anchor="mm", stroke_width=stroke[0], stroke_fill=stroke[1]); y += lh
+CTA = "Like & Subscribe!"
+def cta(d, f, cy=1720):
+    """Red 'Like & Subscribe!' button at the bottom of the end card."""
+    w = d.textlength(CTA, font=f) + 120; h = 128
+    d.rounded_rectangle((540 - w / 2, cy - h / 2, 540 + w / 2, cy + h / 2), radius=64, fill="#E62117", outline="#fff", width=8)
+    d.text((540, cy), CTA, font=f, fill="#fff", anchor="mm")
 CAP = {}
 def caption(si, li):
     if (si, li) in CAP: return CAP[(si, li)]
@@ -34,6 +40,7 @@ def caption(si, li):
     elif si == last:
         d.text((540, 330), META.get("end_label", "Moral of the story"), font=F(64), fill="#fff", anchor="mm", stroke_width=7, stroke_fill="#2F7A39")
         block(d, wrap(d, META["moral"], F(96), 920), F(96), 560, "#FFD93B", (10, "#6B3E12"))
+        cta(d, F(68))
     elif li is not None:
         l = TL[si]["lines"][li]; f = F(56); lines = wrap(d, l["text"], f, 880); h = len(lines) * 56 * 1.22 + 60; cy = 1720
         d.rounded_rectangle((60, cy - h / 2, 1020, cy + h / 2), radius=36, fill=(255, 255, 255, 235), outline=COL.get(l["spk"], "#F2A93B"), width=8)
