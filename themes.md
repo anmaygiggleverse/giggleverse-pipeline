@@ -18,3 +18,4 @@
 | 11 | 2026-12-21 | Mo and the Big Squeeze | saying excuse me (basic etiquette) | Say excuse me to get past, to speak up after a pause, and after a burp or a bump. |
 | 12 | 2026-12-22 | Mo and the Banana Bowling | being a good sport (good manners) | Win or lose, be kind and say good game. |
 | 13 | 2026-12-23 | Mo and the Sleepy Steps | bedtime routine and sleep (healthy habits) | Screens off, then brush, book and bed, every night. |
+| 14 | 2026-12-24 | Mo and the Good Guest | being a good guest (basic etiquette) | Good guests say hello, ask before they touch, help tidy up and say thank you. |
