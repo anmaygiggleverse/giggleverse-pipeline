@@ -1,0 +1,11 @@
+[
+ [["N", "Mo and the Good Guest."]],
+ [["N", "Mo and Bongo were off to play at Tilly's house."], ["MUM", "Mo, sweetie, remember to be a good guest."], ["MO", "A good guesser? I'm great at guessing!"], ["MO", "I guess... Tilly has a cake!"], ["BONGO", "I guess... two cakes!"]],
+ [["MUM", "Not a guesser, sweetie. A guest!"], ["MUM", "A guest is someone who visits another person's home."], ["MO", "Oh! So what does a good guest do?"], ["MUM", "Just four little things. Let's try them together."]],
+ [["MUM", "Step one: say hello, and wipe your feet."], ["MO", "Hello, Tilly!"], ["TILLY", "Hello, Mo! Hello, Bongo! Come in!"], ["N", "Bongo wiped one foot. Two feet. Three feet. Four feet!"], ["BONGO", "Phew! Elephants have a lot of feet!"]],
+ [["MUM", "Step two: ask before you touch."], ["N", "Mo saw a sparkly snow globe, and reached out his hand."], ["MO", "Oops! Ask first. Tilly, may I hold it, please?"], ["TILLY", "Yes, you may! Use two hands, gently."], ["N", "Swirl, swirl, went the snow."], ["BONGO", "Tilly, may I open your fridge?"], ["TILLY", "Let me bring you a snack, Bongo. Thank you for asking first!"]],
+ [["N", "They built a very wobbly tower."], ["MUM", "Step three: help tidy up before you go."], ["N", "Mo put the blocks in the box. Bongo picked up the cushions."], ["N", "Then Bongo picked up... Tilly!"], ["TILLY", "Bongo! I'm not a cushion!"], ["BONGO", "Oops! Sorry, Tilly. You looked so comfy!"]],
+ [["MUM", "Step four: say thank you before you leave."], ["MO", "Thank you for having us, Tilly!"], ["BONGO", "Thank you for the yummy snack!"], ["TILLY", "You were lovely guests. Please come again!"], ["MO", "I guess... tomorrow?"], ["N", "Everyone giggled. Mo was a good guest, and a good guesser too!"]],
+ [["MO", "Quick quiz! You see a toy you like at a friend's house. What do you do first?"], ["N", "Have a think."], ["MO", "Ask before you touch!"]],
+ [["N", "Today we learned: good guests say hello, ask before they touch, help tidy up, and say thank you."], ["N", "See you tomorrow for another giggle!"]]
+]
