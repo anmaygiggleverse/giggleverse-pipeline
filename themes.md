@@ -22,3 +22,4 @@
 | 15 | 2026-12-25 | Mo and the Kind Compliment | giving kind compliments (good manners) | Look for something good, say it and mean it, and say thank you when you get a compliment. |
 | 16 | 2026-12-26 | Mo and the Super Sippers | drinking water (healthy habits) | Sip water at meals, at play, and when you're thirsty. |
 | 17 | 2026-12-27 | Mo and the Napkin Nap | table manners (basic etiquette) | Wait, chew with your mouth closed, and ask nicely. |
+| 18 | 2026-12-28 | Mo and the Borrowed Kite | borrowing politely (good manners) | Ask first, take good care, and give it back. |
