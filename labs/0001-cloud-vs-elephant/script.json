@@ -1,0 +1,9 @@
+[
+ [["BOT","Elephant, or cloud? Which one is heavier?"],["AMAY","Easy! The elephant! Clouds are just fluff!"]],
+ [["ANVI","Quick, take a guess!"],["_",3.0]],
+ [["_",0.9],["BOT","The cloud wins!"],["AMAY","WHAT?! No way!"]],
+ [["ANVI","A big, fluffy cloud is made of tiny water drops."],["ANVI","Add them all up, and they can weigh more than seventy elephants!"]],
+ [["AMAY","Then why doesn't it squash me?"],["ANVI","The drops are super tiny and spread out, so moving air can hold them up."]],
+ [["BOT","Look! I made a pocket cloud!"],["_",0.9],["AMAY","It's leaking!"],["BOT","I call it... a robot shower!"]],
+ [["ANVI","So clouds are heavy, but they float!"],["AMAY","What should we test next?"],["_",1.0]]
+]

@@ -1,0 +1,25 @@
+name: Preview lab reel
+on:
+  pull_request:
+    paths: ["labs/**", "pipeline/lab*.py", ".github/workflows/preview-lab.yml"]
+permissions: { contents: read }
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 >/dev/null
+          pip install -q -r pipeline/requirements.txt
+      - name: Build the newest changed reel
+        env: { BASE: "${{ github.base_ref }}" }
+        run: |
+          EP=$(git diff --name-only "origin/$BASE...HEAD" -- labs | cut -d/ -f1-2 | sort -u | tail -1)
+          EP=${EP:-$(ls -d labs/[0-9]* | tail -1)}
+          python pipeline/lab_build.py "$EP" && mkdir -p out && cp "$EP/build/episode.mp4" out/
+      - uses: actions/upload-artifact@v4
+        with: { name: preview-lab-video, path: out/episode.mp4, retention-days: 14 }

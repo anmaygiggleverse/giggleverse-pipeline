@@ -4,6 +4,8 @@ This repository makes one animated kids' learning video a day (ages 4 to 12, Eng
 
 Since 2026-12-14 (owner's choice) the daily episodes are **learning videos** made with the 2D rig below. Funny moral stories are made separately as 3D specials (Google Flow clips, every 2 days) in `specials/`: the daily task must never touch `specials/`.
 
+Since 2026-12-29 (owner's choice) a second daily reel runs alongside the habits videos: the new series with Anvi, Amay and GiggleBot in `labs/`. It has its own task, its own rules in `LAB.md` and its own 4 PM posting job. The habits task must never touch `labs/` or `LAB.md`, and the lab task must never touch `episodes/`, `specials/` or this file.
+
 ## How a day works
 1. A Claude scheduled task writes the next episode folder on a new branch and opens a pull request.
 2. `Preview episode` renders the video on the pull request and comments a download link.

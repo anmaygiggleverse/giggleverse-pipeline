@@ -1,0 +1,49 @@
+name: Post lab reel
+# Anvi & Amay series: one reel a day at about 4 PM New York time. Separate from the 10 AM habits videos.
+on:
+  schedule:
+    - cron: "7 20 * * *"   # 4 PM EDT (summer)
+    - cron: "7 21 * * *"   # 4 PM EST (winter); posts once per New York day, from 3:45 PM
+  workflow_dispatch:
+    inputs:
+      episode: { description: "Folder, e.g. labs/0001-cloud-vs-elephant", required: true }
+      publish: { description: "Publish (unticked = build only, nothing goes public)", type: boolean, default: false }
+permissions: { contents: write }
+concurrency: { group: post, cancel-in-progress: false }
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Pick the reel
+        id: ep
+        env: { ASKED: "${{ inputs.episode }}" }
+        run: |
+          if [ -n "$ASKED" ]; then D="$ASKED"
+          elif [ "$(TZ=America/New_York date +%H%M)" -lt 1545 ]; then D=""; echo "Too early in New York."
+          else D=$(python pipeline/next_lab.py); fi
+          echo "Reel: ${D:-none}"; echo "dir=$D" >> "$GITHUB_OUTPUT"
+      - if: steps.ep.outputs.dir != ''
+        env: { EP: "${{ steps.ep.outputs.dir }}" }
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 >/dev/null
+          pip install -q -r pipeline/requirements.txt
+          python pipeline/lab_build.py "$EP"
+      - uses: actions/upload-artifact@v4
+        if: steps.ep.outputs.dir != ''
+        with: { name: lab-video, path: "${{ steps.ep.outputs.dir }}/build/episode.mp4", retention-days: 30 }
+      - name: Post to YouTube and Instagram
+        if: steps.ep.outputs.dir != '' && vars.POSTING_ENABLED == 'true' && (github.event_name == 'schedule' || inputs.publish)
+        env:
+          EP: ${{ steps.ep.outputs.dir }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          PAGES_TOKEN: ${{ secrets.PAGES_TOKEN }}
+        run: pipeline/post_lab.sh "$EP"

@@ -1,0 +1,10 @@
+[
+ [["ANVI","Someone took the last cookie!"],["ANVI","Find three clues in five seconds. Go!"]],
+ [["_",5.0]],
+ [["ANVI","Clue one! One wheel track. Pickle has paws, and Amay has boots."]],
+ [["ANVI","Clue two! Chocolate on a robot hand."]],
+ [["BOT","It wasn't me! I've been looking for that cookie all day!"]],
+ [["ANVI","Clue three. Look up!"],["_",0.8],["AMAY","It's on your HEAD!","It's on your head!"]],
+ [["BOT","Ohhh. I thought it was a hat!","Ohh! I thought it was a hat!"],["_",0.5],["AMAY","Case closed! Let's share it."]],
+ [["ANVI","Good detectives look first, then think."],["ANVI","Did you spot all three?"],["_",1.0]]
+]
