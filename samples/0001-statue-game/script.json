@@ -1,10 +1,10 @@
 [
- [["AMAY","Only one ice pop left!"],["ANVI","It's mine!"],["AMAY","No, it's mine!"]],
- [["AMAY","Let's play the statue game! First one to move loses."],["ANVI","Easy peasy!"]],
- [["_",3.6]],
- [["ANVI","There's a butterfly on your nose."],["AMAY","I'm a statue. Statues don't have noses!"],["ANVI","Statues don't talk, either!"]],
- [["AMAY","Ah... ahh... AHH-CHOO!","Ah, ahh, ahh, achoo!"],["_",0.35],["ANVI","You moved! I win!"]],
- [["_",1.1],["ANVI","Um, who ate my ice pop?"],["AMAY","The sun did!"]],
- [["AMAY","Wait! Look! A twin pop!"],["_",0.45],["ANVI","One for you, and one for me!"]],
- [["AMAY","Statue game again?"],["ANVI","No! Eat!"],["_",2.4]]
+ [["AMAY","Ooh! There's only one left!"],["ANVI","Mine! Mine, mine, mine!"],["AMAY","Hey, no fair! I saw it first!"]],
+ [["AMAY","Okay, wait, wait! Let's play statues! If you move, you lose!"],["ANVI","Hehe! I'm so good at this!"]],
+ [["_",1.45],["ANVI","Hee hee hee!","Heeheehee!"],["_",0.7]],
+ [["ANVI","Um... there's a butterfly on your nose!"],["AMAY","Nuh-uh! I'm a statue. Statues don't have noses!"],["ANVI","Hehe! Statues don't talk, silly!"]],
+ [["AMAY","Ah... ahh... AHH-CHOO!","Ah... ahh... ahhh... achoo!"],["_",0.35],["ANVI","Haha! You moved! I win, I win!"]],
+ [["_",1.1],["ANVI","Wait. Where'd my ice pop go?","Wait... where'd my ice pop go?"],["AMAY","Uh-oh. I think the sun ate it!"]],
+ [["AMAY","Whoa, look! It's a twin one!"],["_",0.45],["ANVI","One for you, and one for me!"]],
+ [["AMAY","Wanna play again?"],["ANVI","No way! Eat it, quick!"],["_",0.35],["ANVI","Hee hee hee!","Hahaha! Heehee!"],["_",1.4]]
 ]

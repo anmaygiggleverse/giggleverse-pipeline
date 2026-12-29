@@ -38,7 +38,7 @@ def s3(c):
     nx, ny = nosexy(); wob = 2.6 * math.sin(t * 20) * (.5 + .5 * math.sin(t * 2))
     a = kid(c, "AMAY", AX, FY, AS, STAT["hands"], "tickle" if t < b0 else "wow", (0, .9) if t < b0 else (.9, .2), still=True, rot=wob, kinds=STAT["kinds"], legs=STAT["legs"])
     n = kid(c, "ANVI", NX, FY, NS, STAN["hands"], "smug", (-.9, -.2), still=True, kinds=STAN["kinds"], tilt=-3)
-    w = world(t, melt=lerp(.55, .85, t / c.dur), sx=840, sy=580, ss=1.05) + a + n + butterfly(nx + 3 * math.sin(t * 20), ny, .56, t, 3)
+    w = world(t, melt=lerp(.55, .85, t / c.dur), sx=865, sy=610, ss=.95) + a + n + butterfly(nx + 3 * math.sin(t * 20), ny, .56, t, 3)
     z1, z2 = ease((t - a0 + .1) / .25), ease((t - b0 + .1) / .25)
     cx, cy, zz = lerp(lerp(560, 350, z1), 660, z2), lerp(lerp(940, 860, z1), 1000, z2), lerp(lerp(1.08, 1.6, z1), 1.25, z2)
     return camera(w, cx, cy, zz) + (head("STATUES DON'T TALK!", 92, b0, t) if t > b0 else head("STATUES HAVE NO NOSES!", 80, a0, t, "#fff"))
@@ -95,8 +95,8 @@ def s7(c):
     a = kid(c, "AMAY", AX + 10, FY, AS, HA, "smug" if t < n0 else "wow" if t < n0 + .5 else "laugh", (.8, .1), held=pop_(HA[1][0] + 10, HA[1][1] - 6, lerp(-6, -24, bite)))
     n = kid(c, "ANVI", NX, FY, NS, HN, "smug" if t < n0 else "grin" if t < e else "laugh", (-.8, -.1), held=pop_(HN[0][0] - 10, HN[0][1] - 6, lerp(8, 26, bite)), kinds=("mitt", "open"), hop=40 * abs(math.sin((t - n0) * 10)) if n0 < t < e else 0, on_head=butterfly(0, -152, .85, t, 3))
     r = camera(o + a + n, 540, 960, 1.02)
-    if t < e: return r + (head("AGAIN?", 140, 0, t, "#fff") if not ch else head("NO! EAT!", 160, n0, t, rot=-3))
-    return r + head("SHARE FAST.", 128, e, t, "#fff") + (txt(540, 410, "MELT LESS!", 128, "#FFE04A", ink=INK2, sw=32, pop=back((t - e - .45) / .25)) if t > e + .45 else "") + (pill(540, 1640, "LIKE & SUBSCRIBE!", 74, "#E62117", pop=back((t - e - .9) / .3) * (1 + .03 * math.sin(t * 9))) if t > e + .9 else "")
+    if t < e: return r + (head("AGAIN?", 140, 0, t, "#fff") if not ch else head("EAT IT, QUICK!", 124, n0, t, rot=-3))
+    return r + head("SHARE FAST.", 128, e, t, "#fff") + (txt(540, 410, "MELT LESS!", 128, "#FFE04A", ink=INK2, sw=32, pop=back((t - e - .45) / .25)) if t > e + .45 else "") + (pill(540, 1720, "LIKE & SUBSCRIBE!", 74, "#E62117", pop=back((t - e - .9) / .3) * (1 + .03 * math.sin(t * 9))) if t > e + .9 else "")
 SCENES = [s0, s1, s2, s3, s4, s5, s6, s7]
 def sfx(i, c):
     if i == 0: return [(.02, "whoosh", .7), (.15, "pop", 1), (c.st(1), "boing", .4)]
