@@ -19,7 +19,7 @@ One reel a day, alongside the 10 AM habits videos (owner's choice, 2026-12-28). 
 | Thursday | BODY SECRETS | Body parts chat like funny coworkers (the stomach calls the brain about breakfast), with one true fact |
 | Friday | FUNNY ANIMAL FACTS | One surprising true fact, or an animal mix-up that shows why the real design works |
 | Saturday | SPOT THE MISTAKE | One scene, three impossible things, five seconds to find them, then why each can't happen |
-| Sunday | THE IMPOSSIBLE SHOP | A magical shop sells a bottle of courage or five minutes of patience. The magic turns out to be something you can do yourself |
+| Sunday | MAGICAL MORAL STORY | A tiny story with one moral, often in the Impossible Shop: a magical shop sells a bottle of courage or five minutes of patience. The magic turns out to be something you can do yourself |
 
 Amay, Anvi or GiggleBot appears in every reel. Never repeat a topic: check the list at the end and add a line for each new reel.
 
