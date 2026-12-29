@@ -23,3 +23,4 @@
 | 16 | 2026-12-26 | Mo and the Super Sippers | drinking water (healthy habits) | Sip water at meals, at play, and when you're thirsty. |
 | 17 | 2026-12-27 | Mo and the Napkin Nap | table manners (basic etiquette) | Wait, chew with your mouth closed, and ask nicely. |
 | 18 | 2026-12-28 | Mo and the Borrowed Kite | borrowing politely (good manners) | Ask first, take good care, and give it back. |
+| 19 | 2026-12-29 | Mo and the Rainbow Snack | healthy snacks (healthy habits) | Eat fruits and veggies in lots of colours. |
