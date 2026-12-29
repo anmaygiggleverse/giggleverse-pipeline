@@ -1,4 +1,5 @@
 models/
 episodes/*/build/
 labs/*/build/
+samples/*/build/
 __pycache__/

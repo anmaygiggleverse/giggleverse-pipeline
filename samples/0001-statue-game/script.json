@@ -1,0 +1,10 @@
+[
+ [["AMAY","Only one ice pop left!"],["ANVI","It's mine!"],["AMAY","No, it's mine!"]],
+ [["AMAY","Let's play the statue game! First one to move loses."],["ANVI","Easy peasy!"]],
+ [["_",3.6]],
+ [["ANVI","There's a butterfly on your nose."],["AMAY","I'm a statue. Statues don't have noses!"],["ANVI","Statues don't talk, either!"]],
+ [["AMAY","Ah... ahh... AHH-CHOO!","Ah, ahh, ahh, achoo!"],["_",0.35],["ANVI","You moved! I win!"]],
+ [["_",1.1],["ANVI","Um, who ate my ice pop?"],["AMAY","The sun did!"]],
+ [["AMAY","Wait! Look! A twin pop!"],["_",0.45],["ANVI","One for you, and one for me!"]],
+ [["AMAY","Statue game again?"],["ANVI","No! Eat!"],["_",2.4]]
+]
