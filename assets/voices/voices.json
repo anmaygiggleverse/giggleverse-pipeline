@@ -1,0 +1,17 @@
+{
+ "AMAY": {
+  "file": "amay.wav",
+  "text": "Easy! The elephant is way heavier! Clouds are just fluff. Wait... what? The cloud wins? No way!",
+  "design": "A real 9-year-old American boy, natural child's voice, bright and clear, excited and curious, speaking casually like a kid talking to his friends."
+ },
+ "ANVI": {
+  "file": "anvi.wav",
+  "text": "Ooh, guess what? A big fluffy cloud is made of teeny tiny water drops! And they float, way up high!",
+  "design": "Kindergarten girl, natural unhurried child voice, slightly low and husky for a five-year-old, charming, confident, clear pronunciation."
+ },
+ "BOT": {
+  "file": "bot.wav",
+  "text": "Hello hello! I am GiggleBot! I made a surprise for you. Oops... I think I pressed the wrong button!",
+  "design": "Cheerful, silly, lovable sidekick with a clear, natural human sound and no robot effect."
+ }
+}

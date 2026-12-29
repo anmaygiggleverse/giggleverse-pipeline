@@ -86,6 +86,7 @@ def arm(side, hx, hy, col, cuff):
             f'<path d="M{hx-dx*6:.0f} {hy-dy*6:.0f} L{hx:.0f} {hy:.0f}" fill="none" {st(49, cuff)}/>')
 def person(c, who, x, y, s=1.0, hands="down", expr="happy", look=(0, 0), tilt=0.0, flip=False, hop=0.0, op=None, seed=0.0, held="", wet=False, walk=None):
     t = c.t; A = who == "AMAY"
+    if not A: s *= 0.86   # Anvi is 5, Amay is 9
     op = c.op(who) if op is None else op
     coat, coat2, cuff = (ORANGE, "#E55F18", YEL) if A else (TEAL, "#0FA294", "#fff")
     br = math.sin(t * 2.6 + seed) * 0.012

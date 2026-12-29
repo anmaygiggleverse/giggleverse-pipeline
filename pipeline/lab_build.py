@@ -1,4 +1,4 @@
-"""Build one lab reel end to end: voices, music, sound effects, animation, captions -> build/episode.mp4
+"""Build one lab reel end to end: recorded voices, music, sound effects, animation, captions -> build/episode.mp4
 Usage: python pipeline/lab_build.py labs/0001-xyz [--still SCENE:SECONDS ...]
 script.json is a list of scenes; each scene is a list of [speaker, line]. Speaker "_" is a silent beat: ["_", seconds].
 scenes.py has SCENES (one function per scene) and an optional sfx(scene_number, c) returning [(seconds, name, volume)]."""
@@ -12,10 +12,7 @@ import lab
 from lab import C, FONT, INK
 EP = os.path.abspath(sys.argv[1]); BUILD = os.path.join(EP, "build"); os.makedirs(BUILD, exist_ok=True)
 SR, FPS, LEAD, GAP, TAIL = 24000, 30, 0.12, 0.14, 0.22
-# voice, speed, accent, pitch shift (semitones), formant. Keep these fixed so everyone sounds the same in every reel.
-V = {"AMAY": ("af_sarah", 1.06, "en-us", 6, "shifted"), "ANVI": ("af_bella", 1.05, "en-us", 4.5, "shifted"), "BOT": ("am_puck", 0.94, "en-us", 7, "shifted")}
 COL = {"AMAY": "#FFB27A", "ANVI": "#5FF0E0", "BOT": "#FFE45C"}
-ROBOT = "aecho=0.8:0.7:9|17:0.35|0.2,tremolo=f=38:d=0.28,highpass=f=180"
 
 def ff(a, flt):
     with tempfile.TemporaryDirectory() as d:
@@ -74,16 +71,12 @@ def music(dur, mood):
 def load():
     s = importlib.util.spec_from_file_location("scenes", os.path.join(EP, "scenes.py")); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 def sound():
-    from kokoro_onnx import Kokoro
-    md = os.environ.get("KOKORO_DIR", "models"); k = Kokoro(f"{md}/kokoro-v1.0.onnx", f"{md}/voices-v1.0.bin")
     TL, voice, T = [], [], 0.0
-    for lines in json.load(open(os.path.join(EP, "script.json"))):
+    for si, lines in enumerate(json.load(open(os.path.join(EP, "script.json")))):
         t, info = LEAD, []
-        for ln in lines:
+        for li, ln in enumerate(lines):
             if ln[0] == "_": info.append({"spk": "_", "text": "", "start": t, "end": t + ln[1], "env": []}); t += ln[1]; continue
-            v, sp, lang, semi, fm = V[ln[0]]
-            a, _ = k.create(ln[1], voice=v, speed=sp, lang=lang)
-            a = trim(ff(a, f"rubberband=pitch={2**(semi/12):.5f}:formant={fm}" + ("," + ROBOT if ln[0] == "BOT" else "") + ",highpass=f=120,deesser=i=0.4,equalizer=f=4200:t=q:w=1.2:g=-2"))
+            a = trim(ff(sf.read(os.path.join(EP, "voice", f"{si}_{li}.flac"), dtype="float32")[0], "highpass=f=90"))   # recorded by lab_voices.py
             a = a * 0.1 / (np.sqrt(np.mean(a[np.abs(a) > 0.02] ** 2)) + 1e-6)
             hop = SR // FPS; rms = [float(np.sqrt(np.mean(a[i:i+hop]**2))) for i in range(0, len(a), hop)]; m = max(rms) or 1
             info.append({"spk": ln[0], "text": ln[1], "start": t, "end": t + len(a)/SR, "env": [round(min(1, r/m*1.15), 3) for r in rms]})
