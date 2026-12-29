@@ -63,6 +63,7 @@ Use the owner's example the first time an idea comes up. Amay, Anvi or GiggleBot
 
 ## Facts used
 - `0001`: a cumulus cloud about 1 km across holds about 500,000 kg of water ([USGS](https://www.usgs.gov/water-science-school/science/how-much-does-a-cloud-weigh), [Library of Congress](https://www.loc.gov/everyday-mysteries/meteorology-climatology/item/how-much-does-a-cloud-weigh/)). An African savanna elephant weighs up to 7 tons ([National Geographic](https://www.nationalgeographic.com/animals/mammals/facts/african-savanna-elephant)). 500 / 7 is about 71, so "more than seventy" holds even for the biggest elephants.
+- `0003`: leaves use sunlight, water and carbon dioxide from the air to make their food ([National Geographic](https://education.nationalgeographic.org/resource/photosynthesis/)). Green skin would cover about 1% of a person's daily energy, and a full supply would take about a tennis court of skin ([Live Science](https://www.livescience.com/what-if-humans-had-green-skin-photosynthesis.html), quoting a plant ecologist). [Science Friday](https://www.sciencefriday.com/articles/chlorohumans-space/) works out about 34 kJ an hour against 10,000 kJ a day, so roughly 3% for a long sunny day. Both fit "a few bites".
 
 ## Files for a reel
 Copy the shape of `labs/0002-last-cookie/`: `script.json` (scenes of `[speaker, line]`, or `["_", seconds]` for a silent beat; 55 to 80 spoken words in all), `meta.json` (`number`, `post_on`, `series`, titles, captions; say it was made with AI help; the like and subscribe line is added automatically), `scenes.py` (one function per scene, plus `sfx`), and `voice/`. Objects that talk use Amay, Anvi or GiggleBot's voice, or a new voice designed from a description and added to `assets/voices/`.
@@ -82,3 +83,4 @@ Record the voices first, then:
 |---|---|---|---|---|
 | 1 | 2026-12-28 | Impossible Lab | Can a cloud be heavier than an elephant? | clouds and weight |
 | 2 | 2026-12-29 | Junior Detective | Who took the last cookie? | observation |
+| 3 | 2026-12-30 | Impossible Lab | What if humans could photosynthesize like plants? | photosynthesis |
