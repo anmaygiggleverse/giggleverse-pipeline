@@ -1,0 +1,9 @@
+[
+ [["BOT","What if you could make lunch from sunshine, like a plant?"],["AMAY","Yes! Goodbye, broccoli!"]],
+ [["ANVI","With green skin, how much food could you make in a day?"],["_",3.0]],
+ [["_",0.9],["BOT","Just a few bites!"],["AMAY","But I'm STILL hungry!","But I'm still hungry!"]],
+ [["ANVI","Leaves make food from sunlight, water and air."]],
+ [["ANVI","To fill you up, you'd need skin as big as a tennis court!"],["AMAY","That won't fit in my pajamas!"]],
+ [["BOT","Look! My giant leaf makes lunch!"],["_",1.5],["AMAY","Uh oh. It IS lunch!","Uh oh! It is lunch!"]],
+ [["ANVI","Eating plants fills you with their sunshine power!"],["AMAY","Pass the broccoli!"],["_",1.3]]
+]
