@@ -10,18 +10,40 @@ One reel a day, alongside the 10 AM habits videos (owner's choice, 2026-12-28). 
 - **GiggleBot**, the mischievous robot. One wheel, a screen face, and a HA HA meter on its tummy that fills up when an experiment goes wrong.
 - **Pickle**, the unimpressed lab cat. Never speaks. Never eats chocolate.
 
-## The week (owner's plan)
-| Day it posts | Series tag | Format |
-|---|---|---|
-| Monday | ANVI & AMAY'S IMPOSSIBLE LAB | A strange question, a guess, a surprise, the true reason |
-| Tuesday | 5-SECOND JUNIOR DETECTIVE | Find three clues before the timer ends |
-| Wednesday | THE TINY COURTROOM | Two everyday objects argue (a pencil sues an eraser). Anvi is the judge, viewers vote, and the verdict is a fair deal that helps both |
-| Thursday | BODY SECRETS | Body parts chat like funny coworkers (the stomach calls the brain about breakfast), with one true fact |
-| Friday | FUNNY ANIMAL FACTS | One surprising true fact, or an animal mix-up that shows why the real design works |
-| Saturday | SPOT THE MISTAKE | One scene, three impossible things, five seconds to find them, then why each can't happen |
-| Sunday | MAGICAL MORAL STORY | A tiny story with one moral, often in the Impossible Shop: a magical shop sells a bottle of courage or five minutes of patience. The magic turns out to be something you can do yourself |
+## The order (owner's choice, 2026-12-28)
+One reel a day, always the next unmade row. First the ten Impossible Lab episodes, then the twelve ideas from top to bottom, then the twelve again with new topics. The two finished reels keep their dates.
 
-Amay, Anvi or GiggleBot appears in every reel. Never repeat a topic: check the list at the end and add a line for each new reel.
+### First ten episodes (tag: ANVI & AMAY'S IMPOSSIBLE LAB)
+| Posts on | Question | Watch out for |
+|---|---|---|
+| 2026-12-28 | Can a cloud be heavier than an elephant? | made |
+| 2026-12-30 | What if humans could photosynthesize like plants? | Our skin is far too small to feed us this way |
+| 2026-12-31 | What if the Moon disappeared? | Smaller tides and darker nights. Keep it wondering, not scary |
+| 2027-01-01 | Why can't we see our own ears? | Eye position and field of view; a mirror helps |
+| 2027-01-02 | What if humans had tails? | Balance and gripping; we do have a tailbone |
+| 2027-01-03 | What if nobody needed sleep? | Say what sleep really does. Never suggest skipping it |
+| 2027-01-04 | Why don't birds get electric shocks on power lines? | Must say clearly: people must never go near power lines |
+| 2027-01-05 | What if ants were as big as dogs? | Thin legs and tiny breathing holes would not work at that size |
+| 2027-01-06 | Why does your recorded voice sound different? | You hear yourself through your bones as well as the air |
+| 2027-01-07 | What if the Earth had two suns? | Two shadows; planets with two suns are real. Never look at the Sun |
+
+### Then the twelve ideas, one a day from 2027-01-08
+| # | Series tag | Format | First example |
+|---|---|---|---|
+| 1 | THE TINY COURTROOM | Two objects argue; Anvi is the judge, viewers vote, the verdict is fair to both. Reasoning, empathy, problem-solving | A pencil sues an eraser for destroying its hard work |
+| 2 | WHAT IF THE WORLD CHANGED? | Change one rule of the world. Science, imagination | What if gravity stopped working for five seconds? |
+| 3 | ALIEN GOES TO EARTH SCHOOL | A curious alien misunderstands an everyday habit. Hygiene, culture, daily habits | The alien thinks brushing teeth means painting them white |
+| 4 | 5-SECOND JUNIOR DETECTIVE | Three hidden clues before the timer ends. Observation, logic | A new mystery ("Who took the last cookie?" is made) |
+| 5 | SECRET CONVERSATIONS INSIDE YOUR BODY | Organs chat like funny coworkers. Anatomy, healthy habits | The stomach calls the brain asking why breakfast is late |
+| 6 | THE ANIMAL BUSINESS WORLD | An animal opens a business based on a real ability. Money, enterprise | A squirrel opens a bank where acorns are money |
+| 7 | SECRET DIARIES OF EVERYDAY OBJECTS | What an object does when nobody is watching. Everyday science | A toothbrush complains about working twice a day |
+| 8 | KIDS FROM THE YEAR 3026 | Future kids guess what today's objects were for. Technology, inventions | A television remote must be a spaceship controller |
+| 9 | NATURE'S FUNNY MIX-UPS | Give an animal an unusual ability and see what happens. Adaptation, biology | What if elephants had butterfly wings? |
+| 10 | FIND THE IMPOSSIBLE MISTAKE | One funny scene, three things that can't be, five seconds to look. Critical thinking | A flying fish in the sky, a shadow facing the wrong way, a waterfall flowing up |
+| 11 | ONE TINY THING'S BIG ADVENTURE | Follow a small thing on a long journey. Science, environment | A water droplet from a cloud to your glass |
+| 12 | THE IMPOSSIBLE SHOP | A magical shop sells what can't be bought; the magic is something you can do yourself. Feelings, values | A bottle of courage, five minutes of patience or a box of kindness |
+
+Use the owner's example the first time an idea comes up. Amay, Anvi or GiggleBot appears in every reel. Never repeat a topic: check the list at the end and add a line for each new reel.
 
 ## Impossible Lab, beat by beat
 1. 0 to 5 s: the strange question, already on screen. No greeting, no intro.
@@ -41,9 +63,6 @@ Amay, Anvi or GiggleBot appears in every reel. Never repeat a topic: check the l
 
 ## Facts used
 - `0001`: a cumulus cloud about 1 km across holds about 500,000 kg of water ([USGS](https://www.usgs.gov/water-science-school/science/how-much-does-a-cloud-weigh), [Library of Congress](https://www.loc.gov/everyday-mysteries/meteorology-climatology/item/how-much-does-a-cloud-weigh/)). An African savanna elephant weighs up to 7 tons ([National Geographic](https://www.nationalgeographic.com/animals/mammals/facts/african-savanna-elephant)). 500 / 7 is about 71, so "more than seventy" holds even for the biggest elephants.
-
-## Impossible Lab questions still to make (owner's list)
-Photosynthesizing humans, no Moon, why we can't see our own ears, humans with tails, nobody needing sleep, birds on power lines (say clearly: never go near power lines), ants as big as dogs, why a recorded voice sounds different, two suns. The answers must be checked, not guessed.
 
 ## Files for a reel
 Copy the shape of `labs/0002-last-cookie/`: `script.json` (scenes of `[speaker, line]`, or `["_", seconds]` for a silent beat; 55 to 80 spoken words in all), `meta.json` (`number`, `post_on`, `series`, titles, captions; say it was made with AI help; the like and subscribe line is added automatically), `scenes.py` (one function per scene, plus `sfx`), and `voice/`. Objects that talk use Amay, Anvi or GiggleBot's voice, or a new voice designed from a description and added to `assets/voices/`.
