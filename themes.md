@@ -25,3 +25,4 @@
 | 17 | 2026-12-27 | Mo and the Napkin Nap | table manners (basic etiquette) | Wait, chew with your mouth closed, and ask nicely. |
 | 18 | 2026-12-28 | Mo and the Borrowed Kite | borrowing politely (good manners) | Ask first, take good care, and give it back. |
 | 19 | 2026-12-29 | Mo and the Rainbow Snack | healthy snacks (healthy habits) | Eat fruits and veggies in lots of colours. |
+| 20 | 2026-12-30 | Mo and the Look-Up Trick | screen manners (basic etiquette) | When someone talks, look up and listen. |
