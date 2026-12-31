@@ -26,3 +26,4 @@
 | 18 | 2026-12-28 | Mo and the Borrowed Kite | borrowing politely (good manners) | Ask first, take good care, and give it back. |
 | 19 | 2026-12-29 | Mo and the Rainbow Snack | healthy snacks (healthy habits) | Eat fruits and veggies in lots of colours. |
 | 20 | 2026-12-30 | Mo and the Look-Up Trick | screen manners (basic etiquette) | When someone talks, look up and listen. |
+| 21 | 2026-12-31 | Mo and the Happy Hug | asking before a hug (good manners) | Ask before you hug, and it's okay if the answer is no. |
