@@ -1,0 +1,10 @@
+[
+ [["BOT","What if the Moon disappeared?"],["AMAY","Hey! Who switched off the Moon?"]],
+ [["ANVI","What would happen to the sea? Take a guess!"],["_",3.0]],
+ [["_",0.9],["BOT","Smaller tides!"],["AMAY","Yes! My sandcastle is safe!"],["_",0.9]],
+ [["ANVI","The Moon's pull helps the sea rise and fall. That's the tide!"]],
+ [["ANVI","The Sun pulls too, so we'd still have small tides."]],
+ [["AMAY","But nights would be so dark!"],["ANVI","Yes, and full of stars!"]],
+ [["BOT","Don't worry! I'm the new Moon!"],["_",0.9],["ANVI","Well, a new moon IS dark!","Well, a new moon is dark!"]],
+ [["ANVI","The Moon moves our seas and brightens our nights!"],["AMAY","Welcome back, Moon!"],["_",1.3]]
+]
