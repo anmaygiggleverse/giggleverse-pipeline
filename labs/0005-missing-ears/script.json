@@ -1,0 +1,9 @@
+[
+ [["BOT","Why can't you see your own ears?"],["AMAY","Oh no! My ears are missing!"]],
+ [["ANVI","Eyes forward! Slide your fingers back to your ears."],["AMAY","They vanished!"]],
+ [["ANVI","Our eyes face forward. Our ears sit too far back to see!"]],
+ [["ANVI","Who can see nearly all the way around, without turning?"],["_",3.0]],
+ [["_",0.5],["BOT","The rabbit!"],["ANVI","Its eyes are on the sides of its head."]],
+ [["BOT","I'll try side eyes! I can see everything!"],["_",1.2],["AMAY","Except the cake!"]],
+ [["ANVI","To see your ears, just use a mirror!"],["AMAY","There you are! Wow, you've grown!"],["_",1.4]]
+]
