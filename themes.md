@@ -27,3 +27,4 @@
 | 19 | 2026-12-29 | Mo and the Rainbow Snack | healthy snacks (healthy habits) | Eat fruits and veggies in lots of colours. |
 | 20 | 2026-12-30 | Mo and the Look-Up Trick | screen manners (basic etiquette) | When someone talks, look up and listen. |
 | 21 | 2026-12-31 | Mo and the Happy Hug | asking before a hug (good manners) | Ask before you hug, and it's okay if the answer is no. |
+| 22 | 2027-01-01 | Mo and the Wiggle Jar | staying active (healthy habits) | Move and play for at least an hour every day. |
