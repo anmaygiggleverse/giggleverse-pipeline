@@ -1,0 +1,8 @@
+[
+ [["BOT","What if humans had tails?"],["AMAY","An extra hand for snacks!"]],
+ [["ANVI","A spider monkey's tail can grip."],["ANVI","A cat's tail helps it balance!"]],
+ [["ANVI","You already have a tiny bit of tail! Where is it hiding?"],["_",3.0]],
+ [["_",0.5],["BOT","Your tailbone!"],["ANVI","It's what's left of a tail from long, long ago!"]],
+ [["BOT","Look! My tail wags when I'm happy!"],["AMAY","Uh oh! Stop being happy!"],["BOT","I can't! I love my tail!"],["_",0.9]],
+ [["ANVI","Tails help animals grip and balance. Your tailbone helps you sit!"],["AMAY","Wait. I'm sitting on my tail?"],["_",1.5]]
+]
