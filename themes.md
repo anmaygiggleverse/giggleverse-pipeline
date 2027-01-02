@@ -28,3 +28,4 @@
 | 20 | 2026-12-30 | Mo and the Look-Up Trick | screen manners (basic etiquette) | When someone talks, look up and listen. |
 | 21 | 2026-12-31 | Mo and the Happy Hug | asking before a hug (good manners) | Ask before you hug, and it's okay if the answer is no. |
 | 22 | 2027-01-01 | Mo and the Wiggle Jar | staying active (healthy habits) | Move and play for at least an hour every day. |
+| 23 | 2027-01-02 | Mo and the Wiggly Line | waiting in line / queueing (basic etiquette) | Join the end, leave space, and wait your turn. |
